@@ -163,13 +163,22 @@ npx tsx scripts/live.ts <department_id> <grade> <科目名>
 
 `deploy/` に systemd + Nix で動かす例を置いている。パス・ユーザー名・サービス名は環境に合わせて読み替える。
 
-1. リポジトリを `/srv/<service>` に配置する。
-2. `nix build .#default -o result` でビルドする。
-3. `.env` を root 600 で作成し、`DISCORD_TOKEN` を記入する。
-4. `deploy/toyamakosen-syllabus-bot.service` を `/etc/systemd/system/` に置く。
-5. `systemctl daemon-reload && systemctl enable --now toyamakosen-syllabus-bot`
+`deploy/install-server.sh` は次をまとめて実行する。リポジトリ URL と `/srv/toyamakosen-syllabus-bot` はスクリプト内で固定、`ADMIN_USER` の既定値は `paleblue_2032`（環境変数で変更可）。別の環境で使う場合は先に書き換える。
 
-`deploy/install-server.sh` は上記を自動化する一例。特定のホスト向けのパスやヘルパー連携が入っているため、そのまま使う場合は中身を確認する。
+1. `/srv/toyamakosen-syllabus-bot` に clone（既にあれば `git pull --ff-only`）
+2. `nix build .#default -o result` でビルド
+3. `.env` を作成（既存は上書きしない、root 600）
+4. `deploy/toyamakosen-syllabus-bot.service` を `/etc/systemd/system/` に設置して `daemon-reload`
+5. `botctl` に `syllabus` のサブコマンドを追加（`/usr/local/sbin/botctl` がある場合のみ）
+6. `DISCORD_TOKEN` が入っていれば有効化して起動
+
+```bash
+sudo bash deploy/install-server.sh
+sudo nano /srv/toyamakosen-syllabus-bot/.env   # DISCORD_TOKEN を記入
+sudo systemctl enable --now toyamakosen-syllabus-bot
+```
+
+手動で行う場合は、`git clone` で `/srv/toyamakosen-syllabus-bot` に配置し、`nix build .#default -o result` の後に上記 3〜4 を実行する。
 
 サービスは `EnvironmentFile` で `.env` を読み、次の設定で権限とリソースを絞っている。
 
@@ -199,7 +208,8 @@ bot 自身は状態を持たない（DB もファイルも書かない）ので�
 | `test/` | node:test + tsx。実 HTML fixture を使うパース・整形テスト |
 | `test/fixtures/` | 取得済みの実ページ |
 | `scripts/live.ts` | 実サイトで表示を確認するスクリプト |
-| `deploy/` | systemd unit・インストーラの例 |
+| `deploy/toyamakosen-syllabus-bot.service` | systemd unit（サンドボックス・メモリ上限付き） |
+| `deploy/install-server.sh` | clone・ビルド・unit 設置・`botctl` 登録をまとめて行うスクリプト |
 
 ## トラブルシューティング
 
