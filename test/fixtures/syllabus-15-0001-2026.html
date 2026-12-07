@@ -1,0 +1,666 @@
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja">
+<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><title>
+
+</title><link href="../Content/css/bootstrap.css" rel="stylesheet" type="text/css" /><link href="../Content/font-awesome.min.css" rel="stylesheet" type="text/css" /><link href="../Content/css/Grid.css" rel="stylesheet" type="text/css" /><link href="../Content/css/mcc.css?_=20201215" rel="stylesheet" type="text/css" /><link href="../Content/css/mcc_public_theme.css?_=20150406" rel="stylesheet" type="text/css" />
+    <script src="/Scripts/jquery-3.7.1.min.js"></script>
+
+    <script>
+        (function (i, s, o, g, r, a, m) {
+            i['GoogleAnalyticsObject'] = r; i[r] = i[r] || function () {
+                (i[r].q = i[r].q || []).push(arguments)
+            }, i[r].l = 1 * new Date(); a = s.createElement(o),
+            m = s.getElementsByTagName(o)[0]; a.async = 1; a.src = g; m.parentNode.insertBefore(a, m)
+        })(window, document, 'script', '//www.google-analytics.com/analytics.js', 'ga');
+
+        ga('create', 'UA-51403293-1', 'mccdemo.cloudapp.net');
+        ga('send', 'pageview');
+        
+    </script>
+    <script>
+
+        function searchThisSite() {
+
+            
+            $("#loadingModal")[0].style.visibility = "visible";
+            
+            $("#btnSearchThisSite")[0].blur();
+
+            var querys = getUrlVars();
+            var paramString = "";
+
+            querys.forEach(function (value, index, array) {
+
+                if (value != "keyword") {
+                    paramString += "&" + value + "=" + querys[value];
+                }
+            });
+
+            var keyword = $('#siteKeyword').val();
+            var encodeKeyword = encodeURIComponent(keyword);
+
+            var pageName =  getPageName();
+            if (pageName != "PublicSearchResult") {
+                paramString += "&before_page=" + pageName;
+            }
+
+            location.href = "/Pages/PublicSearchResult.aspx?keyword=" + encodeKeyword + paramString;
+        }
+
+        $(document).ready(function () {
+
+            
+            var langSelected = $('#langSelected');
+            langSelected.change(function () {
+                
+                var addQuery = '';
+                var hrefs = location.href.split('?');
+                if (hrefs.length > 1) {
+                    addQuery = cleanQuery(hrefs[1], 'lang');
+                }
+                if (addQuery != '') {
+                    addQuery = addQuery + '&';
+                }
+                location.href = hrefs[0] + '?' + addQuery + 'lang=' + $(this).val();
+            });
+
+            
+            $('#siteKeyword').tooltip();
+        });
+
+        function getPageName() {
+            var split = window.location.pathname.split('/');
+            return split[split.length - 1];
+        }
+
+        function getUrlVars() {
+            var vars = [], hash;
+
+            var split = window.location.href.split('?');
+            if (split.length != 2) {
+                // 要素無し
+                return vars;
+            }
+
+            var hashes = split[1].split('&');
+            for (var i = 0; i < hashes.length; i++) {
+                hash = hashes[i].split('=');
+                vars.push(hash[0]);
+                vars[hash[0]] = hash[1];
+            }
+            return vars;
+        }
+
+        function cleanQuery(query, target) {
+            var arr = [];
+            $.each(query.split('&'), function (i, param) {
+                if (param.split('=')[0] != target) { arr.push(param); }
+            });
+            return arr.join('&');
+        }
+
+    </script>
+
+    
+
+
+    <!-- for dodai -->
+    
+</head>
+<body>
+    
+    <div id="wrap">
+        <!-- Loading -->
+        <div class="modal-backdrop in" id="loadingModal" tabindex="-1" style="visibility:hidden;">
+             <div style="top: 1.5%; position: absolute; left: 50%;">
+                 <div id="loadingSearchPanel" class='loading'></div>
+             </div>
+        </div>
+        <div class="navbar navbar-default navbar-fixed-top header_area" role="navigation">
+            <div class="container">
+                <div class="navbar-header">
+                    
+                    <span class="navbar-brand"><i class="glyphicon glyphicon-home"></i>高専Webシラバス</span>
+                    <div class="navbar-text navbar-text-min-none">&nbsp;&nbsp;&nbsp;&nbsp;</div>
+
+                    <table id="LanguageArea" class="navbar-brand">
+	<tr>
+		<td style="padding: 15px 15px 15px 15px;">
+                                <label id="label_langSelected" for="langSelected" class="label_language">表示言語（Language）</label>
+                            </td>
+		<td>
+                                <select name="ctl00$langSelected" id="langSelected" class="form-control">
+			<option selected="selected" value="ja">日本語</option>
+			<option value="en">English</option>
+		</select>
+                            </td>
+	</tr>
+</table>
+
+
+                    
+                    <table class="navbar-brand navbar-right" style="height:50px;">
+                        
+                        <tr id="SyllabusSearchBlankArea">
+	<td style="padding-top:6px;">
+                                 <input type="text" class="form-control" style="width:200px; visibility:hidden"/>
+                            </td>
+	<td style="padding-top:6px;">
+                                <button class="btn btn-default" style="visibility:hidden">検索</button>
+                            </td>
+</tr>
+
+                    </table>
+                    <div class="navbar-text navbar-text-min-none navbar-right">&nbsp;&nbsp;&nbsp;&nbsp;</div>
+                    <div class="navbar-collapse navbar-brand navbar-right">
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        <div class="page-header">
+
+            <ol class="breadcrumb">
+                <li><a href="/Pages/PublicSchools?lang=ja"><i class="glyphicon glyphicon-home"></i>ホーム</a></li>
+                
+
+    <li>
+        <a href="./PublicDepartments?school_id=17&lang=ja">
+            富山高等専門学校
+        </a>
+    </li>
+    <li>
+
+        
+        <a href="./PublicSubjects?school_id=17&department_id=15&year=2026&lang=ja">
+            電子情報工学科 
+        </a>
+        
+        
+    </li>
+    <li>
+        電子情報工学実験ⅠA
+    </li>
+
+
+            </ol>
+            <div id="AlertMessage" class="alert alert-danger" style="display:none;">
+            </div>
+        </div>
+        <div class="container" style="margin-left:50px;margin-right:50px;width:90%;">
+            
+
+
+    <div class="mcc-title-bar">
+        <div class="row">
+            <div class="col-md-6">
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <h1>電子情報工学実験ⅠA</h1>
+                    </div>
+                    <div class="col-md-6"></div>
+                </div>
+
+            </div>
+
+            <div class="col-md-4 mcc-page-actions">
+                <div class="btn-group" style="margin-top:6px;">
+                    <button type="button" class="btn btn-sm btn-primary dropdown-toggle" data-toggle="dropdown" aria-expanded="false" style="height:auto;">
+                        PDF
+                        <span class="caret"></span>
+                    </button>
+                    <ul class="dropdown-menu text-left" role="menu">
+                        <li>
+                            <a class="" target="_blank" role="menuitem"
+                                href="/Pages/SyllabusPDF?school_id=17&department_id=15&subject_id=0001&year=2026&lang=ja&subject_code=&preview=False&type=start&attachment=false">
+                                表示
+                            </a>
+                        </li>
+                         <li>
+                             <a class="" target="_blank" role="menuitem"
+                                href="/Pages/SyllabusPDF?school_id=17&department_id=15&subject_id=0001&year=2026&lang=ja&subject_code=&preview=False&type=start&attachment=true">
+                                保存
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <form method="post" action="./PublicSyllabus?school_id=17&amp;department_id=15&amp;subject_id=0001&amp;year=2026&amp;lang=ja" id="asp_form">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="/wEPDwUKLTQ3NTA3ODgwNg9kFgJmD2QWBgICDxYCHgdWaXNpYmxlaGQCAw8WAh8AZ2QCBw9kFgJmD2QWAgIDD2QWAgIBD2QWAmYPZBYEAgIPDxYCHgRUZXh0ZWRkAgMPZBYiZg8PFgIfAQXJAu+8ke+8jumbu+WtkOaDheWgseW3peWtpuenkeOBq+OBiuOBhOOBpuS7iuW+jOW/heimgeOBqOOBleOCjOOCi+efpeitmOODu+aKgOihk+OBruWfuuekjueahOOBqumgheebruOCkui6q+OBq+OBpOOBkeOCi++8jgrvvJLvvI7pm7vlrZDlm57ot6/vvIzlt6XkvZzmqZ/lmajjgarjganjgavplqLjgZnjgovln7rnpI7nmoTnn6XorZjjgpLouqvjgavjgaTjgZHjgovvvI4K77yT77yO44Ov44O844OX44Ot44K944OV44OI77yM6KGo6KiI566X44K944OV44OI77yM44OX44Ot44Kw44Op44Of44Oz44Kw44Gr6Zai44GZ44KL5Z+656SO55qE55+l6K2Y44KS6Lqr44Gr44Gk44GR44KL77yOZGQCAQ8PFgQeCENzc0NsYXNzBR90YWJsZSB0YWJsZS1ib3JkZXJlZCBuby1wYWRkaW5nHgRfIVNCAgIWAh4Fc3R5bGUFHXN0eWxlOmJhY2tncm91bmQtY29sb3I6d2hpdGU7ZAICDxYCHgtfIUl0ZW1Db3VudAIEFghmD2QWBmYPFQEf44OH44Kj44OX44Ot44Oe44Od44Oq44K344O8IERQMmQCAQ8VBgpsZWFybmluZ18wH+ODh+OCo+ODl+ODreODnuODneODquOCt+ODvCBEUDLnAeODj+ODvOODieOCpuOCp+OCou+8jOOCveODleODiOOCpuOCp+OCou+8jOmAmuS/oeODjeODg+ODiOODr+ODvOOCr+ODu+OCt+OCueODhuODoOOBruWwguK+qOWfuuebpOefpeitmOOCkuS/ruW+l+OBl++8jOWun+mok+ODu+Wun+e/kuODu+a8lOe/kuOCkumAmuOBl+OBpuOBneOBruefpeitmOOCkua0u+K9pOOBl++8jOWJtemAoOeahOaKgOihk+mWi+eZuuOBq+W/nOK9pOODu+Wun+i3teOBp+OBjeOCi+OAgBJsZWFybmluZ18wX2Rpc3BsYXkf44OH44Kj44OX44Ot44Oe44Od44Oq44K344O8IERQMg9sZWFybmluZ18wX29wZW5kAgIPFQEQbGVhcm5pbmdfMF9jbG9zZWQCAQ9kFgZmDxUBH+ODh+OCo+ODl+ODreODnuODneODquOCt+ODvCBEUDRkAgEPFQYKbGVhcm5pbmdfMR/jg4fjgqPjg5fjg63jg57jg53jg6rjgrfjg7wgRFA0gQHivoPliIbjga7mhI/ivpLjgpLoq5bnkIbnmoTjgavooajnj77jgZfvvIzlkajlm7LjgajnkIbop6Pjg7vlsIrph43jgZfjgYLjgYbjgrPjg5/jg6Xjg4vjgrHjg7zjgrfjg6fjg7PivJLjgpLivp3jgavku5jjgZHjgabjgYTjgosSbGVhcm5pbmdfMV9kaXNwbGF5H+ODh+OCo+ODl+ODreODnuODneODquOCt+ODvCBEUDQPbGVhcm5pbmdfMV9vcGVuZAICDxUBEGxlYXJuaW5nXzFfY2xvc2VkAgIPZBYGZg8VAR3jg4fjgqPjg5fjg63jg57jg53jg6rjgrfjg7wgMWQCAQ8VBgdvdGhlcl8yHeODh+OCo+ODl+ODreODnuODneODquOCt+ODvCAxogHpm7vmsJfpm7vlrZDlt6XlrabvvIzmg4XloLHlt6XlrabvvIzpgJrkv6Hjg43jg4Pjg4jjg6/jg7zjgq/jga7nn6XorZjvvIzmioDooZPjgpLnt4/lkIjnmoTjgavouqvjgavjgaTjgZHvvIzjgZ3jgozjgonjgpLlv5znlKjjgZfjgZ/jgoLjga7jgaXjgY/jgorjgYzjgafjgY3jgovjgIIPb3RoZXJfMl9kaXNwbGF5HeODh+OCo+ODl+ODreODnuODneODquOCt+ODvCAxDG90aGVyXzJfb3BlbmQCAg8VAQ1vdGhlcl8yX2Nsb3NlZAIDD2QWBmYPFQEd44OH44Kj44OX44Ot44Oe44Od44Oq44K344O8IDJkAgEPFQYHb3RoZXJfMx3jg4fjgqPjg5fjg63jg57jg53jg6rjgrfjg7wgMnLoqrLpoYznmbropovog73lipvvvIzllY/poYzop6Pmsbrog73lipvvvIzjg5fjg6zjgrzjg7Pjg4bjg7zjgrfjg6fjg7Pog73lipvjgpLmjIHjgaHvvIzku5bogIXjgajljZTlg43jgafjgY3jgovjgIIPb3RoZXJfM19kaXNwbGF5HeODh+OCo+ODl+ODreODnuODneODquOCt+ODvCAyDG90aGVyXzNfb3BlbmQCAg8VAQ1vdGhlcl8zX2Nsb3NlZAIDDw8WAh8BBa8C6Zu75a2Q5oOF5aCx5bel5a2m56eR44Gr44GK44GE44Gm5LuK5b6M5b+F6KaB44Go44GV44KM44KL55+l6K2Y44O75oqA6KGT44Gu5Z+656SO55qE44Gq6aCF55uu44Gr44Gk44GE44Gm77yM5a6f6Zqb44Gr5omL44KS5YuV44GL44GX44Gq44GM44KJ57+S5b6X44GZ44KL44GT44Go44KS55uu5qiZ44Go44GZ44KL77yO6Zu75rCX6Zu75a2Q77yM5bel5L2c77yM44OX44Ot44Kw44Op44Of44Oz44Kw44Gq44Gp44Gu5Z+65pys55qE5LqL6aCF44Gr44Gk44GE44Gm5qmf5p2Q44KS55So44GE44Gm6YGp5a6c5a6f6aiT44KS6KGM44GG77yOZGQCBA8PFgIfAQWWAeWJjeacn+OBr++8leODhuODvOODnuOCkuOBneOCjOOBnuOCjO+8ku+9nu+8lemAseeoi+W6puOBruacn+mWk+OCkuOBi+OBkeOBpuihjOOBhu+8juODhuODvOODnuOBq+OCiOOBo+OBpuOBr+OCsOODq+ODvOODl+OBq+WIhuOBi+OCjOOBpuWun+aWveOBmeOCi++8jmRkAgUPDxYCHwEFkgPjg6zjg53jg7zjg4jjga/lhajjg4bjg7zjg57jgavjgaTjgYTjgabjgIHlrprjgoHjgonjgozjgZ/mnJ/pmZDlhoXjgavlv4XjgZrmj5Dlh7rjgZfjgarjgZHjgozjgbDjgarjgonjgarjgYQK5Yiw6YGU55uu5qiZ44Gu6YGU5oiQ5bqm6KmV5L6h5pa55rOV77yI44Os44Od44O844OI44Gu5YaF5a6544CB6LOq5ZWP44Gr5a++44GZ44KL5Zue562U77yJCuODrOODneODvOODiOipleS+oe+8iOODrOODneODvOODiOOBruabuOOBjeaWueOAgeWun+mok+e1kOaenOOBruaVtOeQhuOBqOaknOiojuOAgeaPkOWHuuacn+mZkO+8iQrliLDpgZTnm67mqJnjga7pgZTmiJDluqbjgpLnorroqo3jgZnjgovjgZ/jgoHjgavjgIHmj5Dlh7rjgZXjgozjgZ/jg6zjg53jg7zjg4jjgavlr77jgZfjgabos6rllY/jgpLjgZnjgotkZAIGDw8WAh8BZWRkAgcPDxYCHwFlZGQCCA8QDxYCHgdDaGVja2VkZ2RkZGQCCQ8QDxYCHwZnZGRkZAIKDxAPFgIfBmdkZGRkAgsPEA8WAh8GaGRkZGQCDA8PFgQfAWUeCU1heExlbmd0aAIFZGQCDQ9kFgRmD2QWIGYPDxYCHwEFHOOCrOOCpOODgOODs+OCuQrmg4XloLHln7rnpI5kZAIBDw8WAh8BBUXmnKzlrp/pqJPlrp/nv5LjgavjgYrjgZHjgovlrabnv5LlhoXlrrnvvIzmlrnms5XjgpLoqqzmmI7jgafjgY3jgovvvI5kZAIDDw8WAh8BBQzmg4XloLHln7rnpI5kZAIEDw8WAh8BBVfjg6Hjg4fjgqPjgqLmg4XloLHjga7kuLvopoHjgarooajnj77lvaLlvI/jgoTlh6bnkIbmioDms5XjgavjgaTjgYTjgaboqqzmmI7jgafjgY3jgovvvI5kZAIGDw8WAh8BBQzmg4XloLHln7rnpI5kZAIHDw8WAh8BBWbmg4XloLHjgpLpm6LmlaPljJbjgZnjgovpmpvjgavlv4XopoHjgarmioDooZPjgarjgonjgbPjgavnlJ/jgZjjgovnj77osaHjgavjgaTjgYTjgaboqqzmmI7jgafjgY3jgovvvI5kZAIJDw8WAh8BBRVPZmZpY2Xjg6rjg4bjg6njgrfjg7xkZAIKDw8WAh8BBakBV29yZCwgUG93ZXJQb2ludCwgRXhjZWzjga7ln7rmnKzmk43kvZzjga/jg4bjgq3jgrnjg4jjgpLopovjgarjgYTjgafooYzjgYbjgZPjgajjgYzjgafjgY3jgovvvI4KV29yZOaWh+abuOOBruODrOOCpOOCouOCpuODiOOCkuiHqueUseOBq+ioreWumuOBmeOCi+OBk+OBqOOBjOOBp+OBjeOCi++8jmRkAgwPDxYCHwEFFU9mZmljZeODquODhuODqeOCt+ODvGRkAg0PDxYCHwEFvAHnsKHljZjjgarloLHlkYrmm7jjgpLvvIzlkITnqK5PZmZpY2Xjgr3jg5Xjg4jjgqbjgqfjgqLjgpLmtLvnlKjjgZfooYzjgYbjgZPjgajjgYzjgafjgY3jgoso5pu45byP6Kit5a6a44KC5ZCr44KAKe+8jlVSTOOCkuWQq+OCge+8jOWPguiAg+aWh+eMruOCkumBqeWIh+OBq+iomOi8ieOBmeOCi+OBk+OBqOOBjOOBp+OBjeOCi++8jmRkAg8PDxYCHwEFFU9mZmljZeODquODhuODqeOCt+ODvGRkAhAPDxYCHwEFpgHpganliIfjgarjg5Xjgqnjg6vjg4DjgavpganliIfjgarjg5XjgqHjgqTjg6vlkI3jgafkv53lrZjjgZnjgovjgZPjgajjgYzjgafjgY3jgovvvI4K44OV44Kp44Oz44OI44Gr44Gk44GE44Gm6Kqs5piO44Gn44GN44KL77yO6JGX5L2c5qip44Gr44Gk44GE44Gm6Kqs5piO44Gn44GN44KL77yOZGQCEg8PFgIfAQUVT2ZmaWNl44Oq44OG44Op44K344O8ZGQCEw8PFgIfAQVd5bel5a2m55qE44Gr6YGp5YiH44Gq44Os44Od44O844OI44KS77yMT2ZmaWNl44KS5Yip55So44GX44Gm5L2c5oiQ44GZ44KL44GT44Go44GM44Gn44GN44KL77yOZGQCFQ8PFgIfAQUS44OR44K944Kz44Oz5bCO5YWlZGQCFg8PFgIfAQWuAldpbmRvd3PjgrPjg7Pjg5Tjg6Xjg7zjgr/jga7jgq3jg4Pjg4bjgqPjg7PjgrDjgpLooYzjgYbjgZPjgajjgYzjgafjgY3jgovvvI4K44Kq44Oa44Os44O844OG44Kj44Oz44Kw44K344K544OG44Og44CB44ON44OD44OI44Ov44O844Kv5o6l57aa44CB44Oh44O844Or44Gq44Gp44Gu6Kit5a6a44GM44Gn44GN44KL77yOCuaOiOalreetieOBp+S9v+eUqOOBmeOCi++8jFRlYW1z44GK44KI44GzT2ZmaWNl562J44Gu44K944OV44OI44Km44Kn44Ki44KS44Kk44Oz44K544OI44O844Or44GZ44KL44GT44Go44GM44Gn44GN44KL77yOZGQCAQ9kFiBmDw8WAh8BBSHjgrPjg7Pjg5Tjg6Xjg7zjgr/jg6rjg4bjg6njgrfjg7xkZAIBDw8WAh8BBbsB44OV44Kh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HwkCA2RkAgMPDxYCHwkCA2RkAgUPZBYEZg8PFgIfCQIDZGQCAQ8PFgIfCQIDZGQCCA9kFgRmDw8WAh8JAgNkZAIBDw8WAh8JAgNkZAIQDw8WBB8CBR90YWJsZSB0YWJsZS1ib3JkZXJlZCBuby1wYWRkaW5nHwMCAhYCHwQFHXN0eWxlOmJhY2tncm91bmQtY29sb3I6d2hpdGU7ZBgBBR5fX0NvbnRyb2xzUmVxdWlyZVBvc3RCYWNrS2V5X18WBAUyY3RsMDAkTWFpbkNvbnRlbnQkU3ViamVjdFN5bGxhYnVzJGlzQWN0aXZlTGVhcm5pbmcFLmN0bDAwJE1haW5Db250ZW50JFN1YmplY3RTeWxsYWJ1cyRpc0FpZGVkQnlJQ1QFPGN0bDAwJE1haW5Db250ZW50JFN1YmplY3RTeWxsYWJ1cyRpc0FwcGxpY2FibGVGb3JSZW1vdGVDbGFzcwVHY3RsMDAkTWFpbkNvbnRlbnQkU3ViamVjdFN5bGxhYnVzJGlzSW5zdHJ1Y3RvclByb2Zlc3Npb25hbGx5RXhwZXJpZW5jZWQ6Neunk3kO0UfCtuyYlswHn7OCX2Xqq0PX+Gko6O23fg==" />
+
+
+<script src="../Scripts/WebForms/MsAjax/MicrosoftAjax.js" type="text/javascript"></script>
+<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="DBEB7810" />
+<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="/wEdABYvdxZBgxXHDkjdHqMH0T0pPfPyKy9vLYye61xliqDkAEey98MkqIFAJez4o77cGlErJvJ01xmh6FFbX4zNKwmY9tqCeFUNuGWA0zmE2VKz+b7QeatjUXGryp6DsAVPoDhbmTYG7rYk//UDUPCgEEFJrlEgdYkF75vJGKNGkeNliL3axhPUvjBZYwHADMjd+U6oj6G/7sYedJOHfTrcdXnSkBWH+5LSvqYP30QWqyPXLq7wLUTu5NGEn0edo28oiRHS+xIEh1NjUfxpDKKB8p9nisgX1fDVlAzjquMwB/Xi+plDjW+KfiyuRjgIH4ius7uusb1D6FftO2OClVTpGGbaaytwMMSTR4yC9yxy1B/DkqVGjLn8Atby5neaeDQpsU5zt0yKSyG62axtWQNEaZuYTVzPFoPn14yVcCmv2hP/KEPCER0yb8Eoq5sivXOUWjMRpOoDh5+53ZFbDj7BW/JuSHEGJcbEvAmreyaMP6pTZ+xhLO2FU2lfsveemgYG0IQ=" />
+        
+    <div style="width:100%;float:left;">
+        
+
+<script type="text/javascript">
+    $(function () {
+        $('.missionOpenBtn').click(function (e) {
+            var parent = $(this).parent('div');
+            var info = parent.data('info');
+            var item_name = parent.data('item_name');
+            var key = parent.data('key');
+            var str = info + ' ' + item_name;
+            $('#' + key + '_open').addClass('hide');
+            $('#' + key + '_close').removeClass('hide');
+            $('#' + key + "_display").text(str);
+
+        });
+        $('.missionCloseBtn').click(function (e) {
+            var parent = $(this).parent('div');
+            var info = parent.data('info');
+            var key = parent.data('key');
+            $('#' + key + '_open').removeClass('hide');
+            $('#' + key + '_close').addClass('hide');
+            $('#' + key + "_display").text(info);
+
+        });
+    })
+</script>
+
+<div id="MainContent_SubjectSyllabus_UpdatePanelSyllabus">
+	
+
+<div>
+    <div>
+        <span id="MainContent_SubjectSyllabus_LabelInfo" class="text-danger"><font size="5"></font></span>
+    </div>
+
+    <h3 class="bg-info text-center">科目基礎情報</h3>
+    <table class="table table-bordered no-padding" style="background-color:white;">
+        <tr>
+            <th>学校</th>
+            <td >富山高等専門学校</td>
+            <th >開講年度</th>
+            <td >令和08年度 (2026年度)</td>
+        </tr>
+        <tr>
+            <th>授業科目</th>
+            <td colspan="3">電子情報工学実験ⅠA</td>
+        </tr>
+        <tr>
+            <th>科目番号</th>
+            <td>0001</td>
+            <th>科目区分</th>
+            <td>専門 / 必修</td>
+        </tr>
+        <tr>
+            <th>授業形態</th>
+            <td>実験・実習</td>
+            <th>単位の種別と単位数</th>
+            <td>履修単位: 2</td>
+        </tr>
+        <tr>
+            <th>開設学科</th>
+            <td>電子情報工学科</td>
+            <th>対象学年</th>
+            <td>1</td>
+        </tr>
+        <tr>
+            <th>開設期</th>
+            <td>前期</td>
+            <th>週時間数</th>
+            <td>4</td>
+        </tr>
+        <tr>
+            <th>教科書/教材</th>
+            <td colspan="3">
+                
+            </td>
+        </tr>
+        <tr>
+            <th>担当教員</th>
+            <td colspan="3">
+                <span id="Teachers">阿蘇 司,山口 晃史,滝沢 雅明</span>
+            </td>
+        </tr>
+    </table>
+
+    <div id="MainContent_SubjectSyllabus_syllabusContent">
+
+    <h3 class="bg-info text-center">到達目標</h3>
+    <div style="background-color:white;">
+        １．電子情報工学科において今後必要とされる知識・技術の基礎的な項目を身につける．<br />２．電子回路，工作機器などに関する基礎的知識を身につける．<br />３．ワープロソフト，表計算ソフト，プログラミングに関する基礎的知識を身につける．
+    </div>
+
+    <h3 class="bg-info text-center">ルーブリック</h3>
+
+    
+
+    <div style="overflow:auto">
+    <table id="MainContent_SubjectSyllabus_hyouka" class="table table-bordered no-padding" style="style:background-color:white;">
+		<tr class="bg-success">
+			<td></td><th>理想的な到達レベルの目安</th><th>標準的な到達レベルの目安</th><th>未到達レベルの目安</th>
+		</tr><tr id="rubricItemRow_1">
+			<th>基礎知識全般</th><td>電子情報工学科において今後必要とされる知識・技術の基礎的な項目が十分身についた．</td><td>電子情報工学科において今後必要とされる知識・技術の基礎的な項目が身についた．</td><td>電子情報工学科において今後必要とされる知識・技術の基礎的な項目が身についていない．</td>
+		</tr><tr id="rubricItemRow_2">
+			<th>ハードウェア系</th><td>電子回路，工作機器などに関する基礎的知識が十分身についた．</td><td>電子回路，工作機器などに関する基礎的知識が身についた．</td><td>電子回路，工作機器などに関する基礎的知識が身についていない．</td>
+		</tr><tr id="rubricItemRow_3">
+			<th>ソフトウェア系</th><td>ワープロソフト，表計算ソフト，プログラミングに関する基礎的知識が十分身についた．</td><td>ワープロソフト，表計算ソフト，プログラミングに関する基礎的知識が身についた．</td><td>ワープロソフト，表計算ソフト，プログラミングに関する基礎的知識が身についていない．</td>
+		</tr>
+	</table>
+    </div>
+
+    <h3 class="bg-info text-center">学科の到達目標項目との関係</h3>
+    <div style="background-color:white;">
+        
+                
+                    <div style="margin-bottom:1rem;" data-key="learning_0" data-info="ディプロマポリシー DP2" data-item_name="ハードウェア，ソフトウェア，通信ネットワーク・システムの専⾨基盤知識を修得し，実験・実習・演習を通してその知識を活⽤し，創造的技術開発に応⽤・実践できる　">
+                        <span id="learning_0_display">ディプロマポリシー DP2</span>
+                        <span id="learning_0_open" class="btn btn-sm missionOpenBtn" style="background-color:purple;color:white;">説明</span>
+                        <span id="learning_0_close" class="btn btn-sm btn-danger missionCloseBtn hide">閉じる</span>
+                    </div>
+                
+                
+                    <div style="margin-bottom:1rem;" data-key="learning_1" data-info="ディプロマポリシー DP4" data-item_name="⾃分の意⾒を論理的に表現し，周囲と理解・尊重しあうコミュニケーション⼒を⾝に付けている">
+                        <span id="learning_1_display">ディプロマポリシー DP4</span>
+                        <span id="learning_1_open" class="btn btn-sm missionOpenBtn" style="background-color:purple;color:white;">説明</span>
+                        <span id="learning_1_close" class="btn btn-sm btn-danger missionCloseBtn hide">閉じる</span>
+                    </div>
+                
+                
+                    <div style="margin-bottom:1rem;" data-key="other_2" data-info="ディプロマポリシー 1" data-item_name="電気電子工学，情報工学，通信ネットワークの知識，技術を総合的に身につけ，それらを応用したものづくりができる。">
+                        <span id="other_2_display">ディプロマポリシー 1</span>
+                        <span id="other_2_open" class="btn btn-sm missionOpenBtn" style="background-color:purple;color:white;">説明</span>
+                        <span id="other_2_close" class="btn btn-sm btn-danger missionCloseBtn hide">閉じる</span>
+                    </div>
+                
+                
+                    <div style="margin-bottom:1rem;" data-key="other_3" data-info="ディプロマポリシー 2" data-item_name="課題発見能力，問題解決能力，プレゼンテーション能力を持ち，他者と協働できる。">
+                        <span id="other_3_display">ディプロマポリシー 2</span>
+                        <span id="other_3_open" class="btn btn-sm missionOpenBtn" style="background-color:purple;color:white;">説明</span>
+                        <span id="other_3_close" class="btn btn-sm btn-danger missionCloseBtn hide">閉じる</span>
+                    </div>
+                
+
+    </div>
+
+    <h3 class="bg-info text-center">教育方法等</h3>
+    <div style="background-color:white;">
+      <b style="font-size: 15px">概要:</b><br />
+      <div>
+          電子情報工学科において今後必要とされる知識・技術の基礎的な項目について，実際に手を動かしながら習得することを目標とする．電気電子，工作，プログラミングなどの基本的事項について機材を用いて適宜実験を行う．
+      </div>
+      <b style="font-size:15px">授業の進め方・方法:</b><br />
+      <div>
+          前期は５テーマをそれぞれ２～５週程度の期間をかけて行う．テーマによってはグループに分かれて実施する．
+      </div>
+      <b style="font-size:15px">注意点:</b><br />
+      <div>
+          レポートは全テーマについて、定められた期限内に必ず提出しなければならない<br />到達目標の達成度評価方法（レポートの内容、質問に対する回答）<br />レポート評価（レポートの書き方、実験結果の整理と検討、提出期限）<br />到達目標の達成度を確認するために、提出されたレポートに対して質問をする
+      </div>
+    </div>
+
+        
+    <h3 class="bg-info text-center">授業の属性・履修上の区分</h3>
+    <div style="background-color:white;">
+        <table class="table">
+            <tbody>
+                <tr>
+                    <td style="border: 0px none;">
+                        <div class="">
+                            <input onclick="return false;" id="MainContent_SubjectSyllabus_isActiveLearning" type="checkbox" name="ctl00$MainContent$SubjectSyllabus$isActiveLearning" checked="checked" />
+                            アクティブラーニング
+                        </div>
+                    </td>
+                    <td style="border: 0px none;">
+                        <div class="">
+                            <input onclick="return false;" id="MainContent_SubjectSyllabus_isAidedByICT" type="checkbox" name="ctl00$MainContent$SubjectSyllabus$isAidedByICT" checked="checked" />
+                            ICT 利用
+                        </div>
+                    </td>
+                    <td style="border: 0px none;">
+                        <div class="">
+                            <input onclick="return false;" id="MainContent_SubjectSyllabus_isApplicableForRemoteClass" type="checkbox" name="ctl00$MainContent$SubjectSyllabus$isApplicableForRemoteClass" checked="checked" />
+                            遠隔授業対応
+                        </div>
+                    </td>
+                    <td style="border: 0px none;">
+                        <div class="">
+                            <input onclick="return false;" id="MainContent_SubjectSyllabus_isInstructorProfessionallyExperienced" type="checkbox" name="ctl00$MainContent$SubjectSyllabus$isInstructorProfessionallyExperienced" />
+                            実務経験のある教員による授業
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="4" style="border: 0px none;">
+                        <div class="">
+                            
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <h3 class="bg-info text-center">授業計画</h3>
+    <table class="table table-bordered no-padding" style="background-color:white;" id="lessonsTable">
+        <tr class="bg-success">
+            <th></th>
+            <th></th>
+            <th>週</th>
+            <th>授業内容</th>
+            <th>週ごとの到達目標</th>
+        </tr>
+        
+            <tr>
+                <th rowspan="19" class="bg-primary">前期</th>
+            </tr>
+            
+                <tr>
+                    <th rowspan="9" class="bg-" style="width:60px;">1stQ</th>
+                </tr>
+                <tr class="bg-">
+                    <th class="week_number">1週</th>
+                    <td>ガイダンス<br />情報基礎</td>
+                    <td>本実験実習における学習内容，方法を説明できる．<input type="hidden" name="ctl00$MainContent$SubjectSyllabus$hiddenLessonTarget1" id="MainContent_SubjectSyllabus_hiddenLessonTarget1" value=",063010101,083010101" />
+                    </td>
+                </tr>
+                <tr>
+                    <th class="week_number">2週</th>
+                    <td>情報基礎</td>
+                    <td>メディア情報の主要な表現形式や処理技法について説明できる．<input type="hidden" name="ctl00$MainContent$SubjectSyllabus$hiddenLessonTarget2" id="MainContent_SubjectSyllabus_hiddenLessonTarget2" value=",043010101,081010503,081010505,081010508,054080501,063010101,083010101" />
+                    </td>
+                </tr>
+                <tr>
+                    <th class="week_number">3週</th>
+                    <td>情報基礎</td>
+                    <td>情報を離散化する際に必要な技術ならびに生じる現象について説明できる．<input type="hidden" name="ctl00$MainContent$SubjectSyllabus$hiddenLessonTarget3" id="MainContent_SubjectSyllabus_hiddenLessonTarget3" value=",043010101,081010503,081010505,081010508,054080502,083010101" />
+                    </td>
+                </tr>
+                <tr>
+                    <th class="week_number">4週</th>
+                    <td>Officeリテラシー</td>
+                    <td>Word, PowerPoint, Excelの基本操作はテキストを見ないで行うことができる．<br />Word文書のレイアウトを自由に設定することができる．<input type="hidden" name="ctl00$MainContent$SubjectSyllabus$hiddenLessonTarget4" id="MainContent_SubjectSyllabus_hiddenLessonTarget4" value=",054080201,054080202,054080203,054080503,081010304,081010303,081010305,083010102" />
+                    </td>
+                </tr>
+                <tr>
+                    <th class="week_number">5週</th>
+                    <td>Officeリテラシー</td>
+                    <td>簡単な報告書を，各種Officeソフトウェアを活用し行うことができる(書式設定も含む)．URLを含め，参考文献を適切に記載することができる．<input type="hidden" name="ctl00$MainContent$SubjectSyllabus$hiddenLessonTarget5" id="MainContent_SubjectSyllabus_hiddenLessonTarget5" value=",043010103,054080201,054080202,054080203,081010306,081010308,081010307,083010102" />
+                    </td>
+                </tr>
+                <tr>
+                    <th class="week_number">6週</th>
+                    <td>Officeリテラシー</td>
+                    <td>適切なフォルダに適切なファイル名で保存することができる．<br />フォントについて説明できる．著作権について説明できる．<input type="hidden" name="ctl00$MainContent$SubjectSyllabus$hiddenLessonTarget6" id="MainContent_SubjectSyllabus_hiddenLessonTarget6" value=",043010103,054080201,054080202,054080203,083010102" />
+                    </td>
+                </tr>
+                <tr>
+                    <th class="week_number">7週</th>
+                    <td>Officeリテラシー</td>
+                    <td>工学的に適切なレポートを，Officeを利用して作成することができる．<input type="hidden" name="ctl00$MainContent$SubjectSyllabus$hiddenLessonTarget7" id="MainContent_SubjectSyllabus_hiddenLessonTarget7" value=",083010103" />
+                    </td>
+                </tr>
+                <tr>
+                    <th class="week_number">8週</th>
+                    <td>パソコン導入</td>
+                    <td>Windowsコンピュータのキッティングを行うことができる．<br />オペレーティングシステム、ネットワーク接続、メールなどの設定ができる．<br />授業等で使用する，TeamsおよびOffice等のソフトウェアをインストールすることができる．<input type="hidden" name="ctl00$MainContent$SubjectSyllabus$hiddenLessonTarget8" id="MainContent_SubjectSyllabus_hiddenLessonTarget8" value=",091010103" />
+                    </td>
+                </tr>
+            
+                <tr>
+                    <th rowspan="9" class="bg-" style="width:60px;">2ndQ</th>
+                </tr>
+                <tr>
+                    <th class="week_number">9週</th>
+                    <td>コンピュータリテラシー</td>
+                    <td>ファイル，フォルダについて説明できる．<br />Windowsの標準的なフォルダの階層構造について説明できる．<br />Windowsの拡張子について説明できる．<input type="hidden" name="ctl00$MainContent$SubjectSyllabus$hiddenLessonTarget9" id="MainContent_SubjectSyllabus_hiddenLessonTarget9" value=",091010104" />
+                    </td>
+                </tr>
+                <tr>
+                    <th class="week_number">10週</th>
+                    <td>プログラミング導入１</td>
+                    <td>プログラミング（変数、forループ、条件分岐）について説明できる．<input type="hidden" name="ctl00$MainContent$SubjectSyllabus$hiddenLessonTarget10" id="MainContent_SubjectSyllabus_hiddenLessonTarget10" value=",091010403,085010101,085010102,085010103" />
+                    </td>
+                </tr>
+                <tr>
+                    <th class="week_number">11週</th>
+                    <td>プログラミング導入２</td>
+                    <td>プログラミング（論理演算子、whileループ、関数）について説明できる．<input type="hidden" name="ctl00$MainContent$SubjectSyllabus$hiddenLessonTarget11" id="MainContent_SubjectSyllabus_hiddenLessonTarget11" value=",091010404,041010201,041010202,041010203,085010101,085010102,085010103" />
+                    </td>
+                </tr>
+                <tr>
+                    <th class="week_number">12週</th>
+                    <td>マイコン入門１</td>
+                    <td>LEDの点灯実験やスイッチによるLOW、HIGHの電圧取得などを通して、マイコンの基本的な操作を行うことができる。<input type="hidden" name="ctl00$MainContent$SubjectSyllabus$hiddenLessonTarget12" id="MainContent_SubjectSyllabus_hiddenLessonTarget12" value=",091010405,085010101,085010102,085010103" />
+                    </td>
+                </tr>
+                <tr>
+                    <th class="week_number">13週</th>
+                    <td>マイコン入門２</td>
+                    <td>LEDの点滅操作やアナログ電圧の取得・表示実験などを通して、マイコンの実用的な操作を行うことができる。<input type="hidden" name="ctl00$MainContent$SubjectSyllabus$hiddenLessonTarget13" id="MainContent_SubjectSyllabus_hiddenLessonTarget13" value=",091010406,041010301,041010302,041010303,041010304,085010101,085010102,085010103" />
+                    </td>
+                </tr>
+                <tr>
+                    <th class="week_number">14週</th>
+                    <td>レポート作成</td>
+                    <td>これまでの実験・演習に関するレポートの作成を行う．<input type="hidden" name="ctl00$MainContent$SubjectSyllabus$hiddenLessonTarget14" id="MainContent_SubjectSyllabus_hiddenLessonTarget14" value=",083010103,084010101,084010102,084010103" />
+                    </td>
+                </tr>
+                <tr>
+                    <th class="week_number">15週</th>
+                    <td>レポート作成</td>
+                    <td>これまでの実験・演習に関するレポートの作成を行う．<input type="hidden" name="ctl00$MainContent$SubjectSyllabus$hiddenLessonTarget15" id="MainContent_SubjectSyllabus_hiddenLessonTarget15" value=",041010401,041010402,041010403,041010404,083010103,084010101,084010102,084010103" />
+                    </td>
+                </tr>
+                <tr>
+                    <th class="week_number">16週</th>
+                    <td>期末試験</td>
+                    <td>実施せず<input type="hidden" name="ctl00$MainContent$SubjectSyllabus$hiddenLessonTarget16" id="MainContent_SubjectSyllabus_hiddenLessonTarget16" />
+                    </td>
+                </tr>
+            
+        
+    </table>
+
+        
+
+        <h3 class="bg-info text-center">モデルコアカリキュラムの学習内容と到達目標</h3>
+
+        <table id="MainContent_SubjectSyllabus_mccTable" class="table table-bordered no-padding" style="background-color:white;">
+		<tr class="bg-success">
+			<th colspan="2">分類</th><th>分野</th><th>学習内容</th><th>学習内容の到達目標</th><th>到達レベル</th><th>授業週</th>
+		</tr><tr>
+			<td rowspan="1">専門的能力</td><td rowspan="1">分野別の工学実験・実習能力</td><td rowspan="1">電気・電子系分野（実験・実習能力）</td><td rowspan="1">電気・電子系分野（実験・実習能力）</td><td>実験装置・器具・情報機器等を利用して直流や交流の電気的特性を測定できる。</td><td>1</td><td>前1,前2</td>
+		</tr><tr>
+			<td rowspan="9">分野横断的能力</td><td rowspan="9">汎用的技能</td><td rowspan="3">情報収集・活用・発信力</td><td rowspan="3">情報収集・活用・発信力</td><td>ディジタルツールを含む種々の手段や各種メディアを活用し、情報を収集できる。</td><td>1</td><td>前1,前2,前3</td>
+		</tr><tr>
+			<td>信頼性・妥当性・有効性などを考慮しながら情報を検証・評価できる。</td><td>1</td><td>前4,前5,前6</td>
+		</tr><tr>
+			<td>自己及び他者の権利に配慮し、適切な方法を用いて情報を活用し、効果的に情報発信できる。</td><td>1</td><td>前7,前14,前15</td>
+		</tr><tr>
+			<td rowspan="3">思考力</td><td rowspan="3">思考力</td><td>複合的な事象や出来事を分析できる。</td><td>1</td><td>前14,前15</td>
+		</tr><tr>
+			<td>情報や主張を批判的に検証できる。</td><td>1</td><td>前14,前15</td>
+		</tr><tr>
+			<td>情報や主張を説得的に提示するための方法を考えることができる。</td><td>1</td><td>前14,前15</td>
+		</tr><tr>
+			<td rowspan="3">課題発見力・問題解決力</td><td rowspan="3">課題発見力・問題解決力</td><td>直面している事象や出来事を分析して、対応すべき問題を特定できる。</td><td>1</td><td>前10,前11,前12,前13</td>
+		</tr><tr>
+			<td>現状を分析した上で、実現すべき理想との乖離（ギャップ）の中に含まれる課題を把握できる。</td><td>1</td><td>前10,前11,前12,前13</td>
+		</tr><tr>
+			<td>問題の解決、理想の実現のために達成すべき目標を設定し、また、具体的な行動案を検討できる。</td><td>1</td><td>前10,前11,前12,前13</td>
+		</tr>
+	</table>
+
+        
+    
+    <h3 class="bg-info text-center">評価割合</h3>
+
+    <div style="overflow:auto">
+       <table id="MainContent_SubjectSyllabus_wariaiTable" class="table table-bordered no-padding" style="style:background-color:white;">
+		<tr class="bg-success">
+			<td></td><th>試験</th><th>レポート</th><th>相互評価</th><th>態度</th><th>ポートフォリオ</th><th>その他</th><th>合計</th>
+		</tr><tr>
+			<th>総合評価割合</th><td><b>0</b></td><td><b>100</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>100</b></td>
+		</tr><tr>
+			<th>基礎的能力</th><td>0</td><td>40</td><td>0</td><td>0</td><td>0</td><td>0</td><td><b>40</b></td>
+		</tr><tr>
+			<th>専門的能力</th><td>0</td><td>60</td><td>0</td><td>0</td><td>0</td><td>0</td><td><b>60</b></td>
+		</tr><tr>
+			<th>分野横断的能力</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><b>0</b></td>
+		</tr>
+	</table>
+    </div>
+
+    </div>
+
+  </div>
+
+
+</div>
+
+    </div>
+    
+
+<script type="text/javascript">
+//<![CDATA[
+if(typeof initSyllabusScript == 'function'){ initSyllabusScript();}//]]>
+</script>
+</form>
+
+        </div>
+    </div>
+
+    <div id="footer">
+        <br />
+        <br />
+        <div class="container">
+            <p class="text-muted credit">
+                ©2014 - MCC Web Syllabus.
+            </p>
+        </div>
+    </div>
+
+    <script src="/Scripts/jquery-3.7.1.min.js"></script>
+    <script src="/Scripts/bootstrap.min.js"></script>
+    <script src="/Scripts/mcc.js?v=20190215"></script>
+    <script src="/Scripts/Grid.js"></script>
+    <script>
+      $.ajaxSetup({
+        cache: false
+      });
+    </script>
+    
+    <script>
+      $(document).ready(function () {
+          initSyllabusScript();
+      });
+    </script>
+
+
+</body>
+</html>

@@ -1,0 +1,646 @@
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja">
+<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><title>
+
+</title><link href="../Content/css/bootstrap.css" rel="stylesheet" type="text/css" /><link href="../Content/font-awesome.min.css" rel="stylesheet" type="text/css" /><link href="../Content/css/Grid.css" rel="stylesheet" type="text/css" /><link href="../Content/css/mcc.css?_=20201215" rel="stylesheet" type="text/css" /><link href="../Content/css/mcc_public_theme.css?_=20150406" rel="stylesheet" type="text/css" />
+    <script src="/Scripts/jquery-3.7.1.min.js"></script>
+
+    <script>
+        (function (i, s, o, g, r, a, m) {
+            i['GoogleAnalyticsObject'] = r; i[r] = i[r] || function () {
+                (i[r].q = i[r].q || []).push(arguments)
+            }, i[r].l = 1 * new Date(); a = s.createElement(o),
+            m = s.getElementsByTagName(o)[0]; a.async = 1; a.src = g; m.parentNode.insertBefore(a, m)
+        })(window, document, 'script', '//www.google-analytics.com/analytics.js', 'ga');
+
+        ga('create', 'UA-51403293-1', 'mccdemo.cloudapp.net');
+        ga('send', 'pageview');
+        
+    </script>
+    <script>
+
+        function searchThisSite() {
+
+            
+            $("#loadingModal")[0].style.visibility = "visible";
+            
+            $("#btnSearchThisSite")[0].blur();
+
+            var querys = getUrlVars();
+            var paramString = "";
+
+            querys.forEach(function (value, index, array) {
+
+                if (value != "keyword") {
+                    paramString += "&" + value + "=" + querys[value];
+                }
+            });
+
+            var keyword = $('#siteKeyword').val();
+            var encodeKeyword = encodeURIComponent(keyword);
+
+            var pageName =  getPageName();
+            if (pageName != "PublicSearchResult") {
+                paramString += "&before_page=" + pageName;
+            }
+
+            location.href = "/Pages/PublicSearchResult.aspx?keyword=" + encodeKeyword + paramString;
+        }
+
+        $(document).ready(function () {
+
+            
+            var langSelected = $('#langSelected');
+            langSelected.change(function () {
+                
+                var addQuery = '';
+                var hrefs = location.href.split('?');
+                if (hrefs.length > 1) {
+                    addQuery = cleanQuery(hrefs[1], 'lang');
+                }
+                if (addQuery != '') {
+                    addQuery = addQuery + '&';
+                }
+                location.href = hrefs[0] + '?' + addQuery + 'lang=' + $(this).val();
+            });
+
+            
+            $('#siteKeyword').tooltip();
+        });
+
+        function getPageName() {
+            var split = window.location.pathname.split('/');
+            return split[split.length - 1];
+        }
+
+        function getUrlVars() {
+            var vars = [], hash;
+
+            var split = window.location.href.split('?');
+            if (split.length != 2) {
+                // 要素無し
+                return vars;
+            }
+
+            var hashes = split[1].split('&');
+            for (var i = 0; i < hashes.length; i++) {
+                hash = hashes[i].split('=');
+                vars.push(hash[0]);
+                vars[hash[0]] = hash[1];
+            }
+            return vars;
+        }
+
+        function cleanQuery(query, target) {
+            var arr = [];
+            $.each(query.split('&'), function (i, param) {
+                if (param.split('=')[0] != target) { arr.push(param); }
+            });
+            return arr.join('&');
+        }
+
+    </script>
+
+    
+
+
+    <!-- for dodai -->
+    
+</head>
+<body>
+    
+    <div id="wrap">
+        <!-- Loading -->
+        <div class="modal-backdrop in" id="loadingModal" tabindex="-1" style="visibility:hidden;">
+             <div style="top: 1.5%; position: absolute; left: 50%;">
+                 <div id="loadingSearchPanel" class='loading'></div>
+             </div>
+        </div>
+        <div class="navbar navbar-default navbar-fixed-top header_area" role="navigation">
+            <div class="container">
+                <div class="navbar-header">
+                    
+                    <span class="navbar-brand"><i class="glyphicon glyphicon-home"></i>高専Webシラバス</span>
+                    <div class="navbar-text navbar-text-min-none">&nbsp;&nbsp;&nbsp;&nbsp;</div>
+
+                    <table id="LanguageArea" class="navbar-brand">
+	<tr>
+		<td style="padding: 15px 15px 15px 15px;">
+                                <label id="label_langSelected" for="langSelected" class="label_language">表示言語（Language）</label>
+                            </td>
+		<td>
+                                <select name="ctl00$langSelected" id="langSelected" class="form-control">
+			<option selected="selected" value="ja">日本語</option>
+			<option value="en">English</option>
+		</select>
+                            </td>
+	</tr>
+</table>
+
+
+                    
+                    <table class="navbar-brand navbar-right" style="height:50px;">
+                        
+                        <tr id="SyllabusSearchBlankArea">
+	<td style="padding-top:6px;">
+                                 <input type="text" class="form-control" style="width:200px; visibility:hidden"/>
+                            </td>
+	<td style="padding-top:6px;">
+                                <button class="btn btn-default" style="visibility:hidden">検索</button>
+                            </td>
+</tr>
+
+                    </table>
+                    <div class="navbar-text navbar-text-min-none navbar-right">&nbsp;&nbsp;&nbsp;&nbsp;</div>
+                    <div class="navbar-collapse navbar-brand navbar-right">
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        <div class="page-header">
+
+            <ol class="breadcrumb">
+                <li><a href="/Pages/PublicSchools?lang=ja"><i class="glyphicon glyphicon-home"></i>ホーム</a></li>
+                
+
+    <li>
+        <a href="./PublicDepartments?school_id=17&lang=ja">
+            富山高等専門学校
+        </a>
+    </li>
+    <li>
+
+        
+        <a href="./PublicSubjects?school_id=17&department_id=15&year=2026&lang=ja">
+            電子情報工学科 
+        </a>
+        
+        
+    </li>
+    <li>
+        電子情報基礎
+    </li>
+
+
+            </ol>
+            <div id="AlertMessage" class="alert alert-danger" style="display:none;">
+            </div>
+        </div>
+        <div class="container" style="margin-left:50px;margin-right:50px;width:90%;">
+            
+
+
+    <div class="mcc-title-bar">
+        <div class="row">
+            <div class="col-md-6">
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <h1>電子情報基礎</h1>
+                    </div>
+                    <div class="col-md-6"></div>
+                </div>
+
+            </div>
+
+            <div class="col-md-4 mcc-page-actions">
+                <div class="btn-group" style="margin-top:6px;">
+                    <button type="button" class="btn btn-sm btn-primary dropdown-toggle" data-toggle="dropdown" aria-expanded="false" style="height:auto;">
+                        PDF
+                        <span class="caret"></span>
+                    </button>
+                    <ul class="dropdown-menu text-left" role="menu">
+                        <li>
+                            <a class="" target="_blank" role="menuitem"
+                                href="/Pages/SyllabusPDF?school_id=17&department_id=15&subject_id=0003&year=2026&lang=ja&subject_code=&preview=False&type=start&attachment=false">
+                                表示
+                            </a>
+                        </li>
+                         <li>
+                             <a class="" target="_blank" role="menuitem"
+                                href="/Pages/SyllabusPDF?school_id=17&department_id=15&subject_id=0003&year=2026&lang=ja&subject_code=&preview=False&type=start&attachment=true">
+                                保存
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <form method="post" action="./PublicSyllabus?school_id=17&amp;department_id=15&amp;subject_id=0003&amp;year=2026&amp;lang=ja" id="asp_form">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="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meOCi+WfuuekjueahOaKgOihk+OBq+OBpOOBhOOBpuism+OBmuOCi+OAguaVmeWToeWNmOeLrOOBq+OCiOOCi+ism+e+qeOCkuWun+aWveOBmeOCi+OAguWun+mok+OChOOCt+ODn+ODpeODrOODvOOCt+ODp+ODs+OCkuWPluOCiuWFpeOCjOOAgeimluimmueahOOBq+OCj+OBi+OCiuOChOOBmeOBhOism+e+qeOBq+OBquOCi+OCiOOBhuWKquOCgeOCi+OAggrkuovliY3jgavooYzjgYbmupblgpnlrabnv5LvvJrliY3lm57jga7orJvnvqnjga7lvqnnv5LjgYrjgojjgbPkuojnv5LjgpLooYzjgaPjgabjgYvjgonmjojmpa3jgavoh6jjgoDjgZPjgajjgIIK77yI5o6I5qWt5aSW5a2m57+S44O75LqL5YmN77yJ5o6I5qWt5YaF5a6544KS5LqI57+S44GX44Gm44GK44GP44CCIArvvIjmjojmpa3lpJblrabnv5Ljg7vkuovlvozvvInmjojmpa3lhoXlrrnjgavplqLjgZnjgovoqrLpoYzjgpLop6PjgY/jgIIgZGQCBQ8PFgIfAQWhBO+8iOWumuacn+ippumok++8iQroqabpqJPjga7miJDnuL7jgpIxMDDvvIXjgajjgZfjgaboqZXkvqHjgZnjgovjgILlrabmnJ/mr47jga7oqZXkvqHjga/kuK3plpPoqabpqJPjgajmnJ/mnKvoqabpqJPjga7oqZXkvqHjga7lubPlnYfjgajjgZnjgovjgIIK5pys56eR55uu44Gn44Gv44CB77yV77yQ54K55Lul5LiK44Gu6KmV5L6h44Gn5Y2Y5L2N44KS6KqN5a6a44GZ44KL44CC6KmV5L6h44GM77yV77yQ54K544Gr5rqA44Gf44Gq44GE6ICF44Gv44CB6aGY44GE5Ye644Gr44KI44KK6L+96KqN6Kmm6aiT44KS5Y+X44GR44KL44GT44Go44GM44Gn44GN44KL44CCCui/veiqjeippumok+OBrue1kOaenOOAgeWNmOS9jeOBruS/ruW+l+OBjOiqjeOCgeOCieOCjOOBn+iAheOBq+OBguOBo+OBpuOBr+OAgeOBneOBruipleS+oeOCku+8le+8kOeCueOBqOOBmeOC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" />
+
+
+<script src="../Scripts/WebForms/MsAjax/MicrosoftAjax.js" type="text/javascript"></script>
+<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="DBEB7810" />
+<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="/wEdABbt4mgO5HelEqg6evpDKP8+PfPyKy9vLYye61xliqDkAEey98MkqIFAJez4o77cGlErJvJ01xmh6FFbX4zNKwmY9tqCeFUNuGWA0zmE2VKz+b7QeatjUXGryp6DsAVPoDgOuElRJz8j0nGGJKUrlNMVti+Cb3uh+tCnXG6hJ4KJmGABiviFpheNCd7eqN8yWEI9w7I1hw3P3CgNihVJKl74aKQep5W85bu5yVmr2gY7ns0kN19gj+b59IYwQSW0y789whmfQrvB53MbtTM89d5t1e4KVaYs82Xq4+ZSvBlvvLy6xVPVrUTPUdp8ZgFiWVoRxV6eUlzvs9uKlu8BwLEHppLt1rYhFkdRWBqJ/Jp5ONcjthxxNWILmD5Ay71/6bDGUC9RElqSP13BRixSJx9X3m9E+CFp4iWRLdFyNYiVbgq8tdkl+836kie0vw0YkICG2LFCxDTM8OE1N7lhbLp0a/C45ViXG04Fpp1tAt3MVE6kLonTm3e9EFHjbRbFngQ=" />
+        
+    <div style="width:100%;float:left;">
+        
+
+<script type="text/javascript">
+    $(function () {
+        $('.missionOpenBtn').click(function (e) {
+            var parent = $(this).parent('div');
+            var info = parent.data('info');
+            var item_name = parent.data('item_name');
+            var key = parent.data('key');
+            var str = info + ' ' + item_name;
+            $('#' + key + '_open').addClass('hide');
+            $('#' + key + '_close').removeClass('hide');
+            $('#' + key + "_display").text(str);
+
+        });
+        $('.missionCloseBtn').click(function (e) {
+            var parent = $(this).parent('div');
+            var info = parent.data('info');
+            var key = parent.data('key');
+            $('#' + key + '_open').removeClass('hide');
+            $('#' + key + '_close').addClass('hide');
+            $('#' + key + "_display").text(info);
+
+        });
+    })
+</script>
+
+<div id="MainContent_SubjectSyllabus_UpdatePanelSyllabus">
+	
+
+<div>
+    <div>
+        <span id="MainContent_SubjectSyllabus_LabelInfo" class="text-danger"><font size="5"></font></span>
+    </div>
+
+    <h3 class="bg-info text-center">科目基礎情報</h3>
+    <table class="table table-bordered no-padding" style="background-color:white;">
+        <tr>
+            <th>学校</th>
+            <td >富山高等専門学校</td>
+            <th >開講年度</th>
+            <td >令和08年度 (2026年度)</td>
+        </tr>
+        <tr>
+            <th>授業科目</th>
+            <td colspan="3">電子情報基礎</td>
+        </tr>
+        <tr>
+            <th>科目番号</th>
+            <td>0003</td>
+            <th>科目区分</th>
+            <td>専門 / 必修</td>
+        </tr>
+        <tr>
+            <th>授業形態</th>
+            <td>授業</td>
+            <th>単位の種別と単位数</th>
+            <td>履修単位: 1</td>
+        </tr>
+        <tr>
+            <th>開設学科</th>
+            <td>電子情報工学科</td>
+            <th>対象学年</th>
+            <td>1</td>
+        </tr>
+        <tr>
+            <th>開設期</th>
+            <td>後期</td>
+            <th>週時間数</th>
+            <td>2</td>
+        </tr>
+        <tr>
+            <th>教科書/教材</th>
+            <td colspan="3">
+                精選電気回路（実教出版），精選電気回路演習ノート（実教出版）　　
+            </td>
+        </tr>
+        <tr>
+            <th>担当教員</th>
+            <td colspan="3">
+                <span id="Teachers">山口 晃史</span>
+            </td>
+        </tr>
+    </table>
+
+    <div id="MainContent_SubjectSyllabus_syllabusContent">
+
+    <h3 class="bg-info text-center">到達目標</h3>
+    <div style="background-color:white;">
+        １．電気に関する基本的な事項（オームの法則、キルヒホッフの法則など）を説明できる。<br />２．電気に関する基本的な諸量についてその計算方法を説明することができる。<br />３．磁気に関する基本的な事項（磁気に関するクーロンの法則など）を説明できる。
+    </div>
+
+    <h3 class="bg-info text-center">ルーブリック</h3>
+
+    
+
+    <div style="overflow:auto">
+    <table id="MainContent_SubjectSyllabus_hyouka" class="table table-bordered no-padding" style="style:background-color:white;">
+		<tr class="bg-success">
+			<td></td><th>理想的な到達レベルの目安</th><th>標準的な到達レベルの目安</th><th>未到達レベルの目安</th>
+		</tr><tr id="rubricItemRow_1">
+			<th>評価項目1</th><td>電気に関する基本的な事項について自律的に説明できる</td><td>電気に関する基本的な事項について教員の指導のもとに説明できる</td><td>電気に関する基本的な事項について説明できない</td>
+		</tr><tr id="rubricItemRow_2">
+			<th>評価項目2</th><td>電気に関する基本的な諸量の計算方法について自律的に説明できる</td><td>電気に関する基本的な諸量の計算方法について教員の指導のもとに説明できる</td><td>電気に関する基本的な諸量の計算方法について計算できない</td>
+		</tr><tr id="rubricItemRow_3">
+			<th>評価項目3</th><td>磁気に関する基本的な事項について自律的に説明できる</td><td>磁気に関する基本的な事項について教員の指導のもとに説明できる</td><td>磁気に関する基本的な事項について説明できない</td>
+		</tr>
+	</table>
+    </div>
+
+    <h3 class="bg-info text-center">学科の到達目標項目との関係</h3>
+    <div style="background-color:white;">
+        
+                
+                    <div style="margin-bottom:1rem;" data-key="learning_0" data-info="ディプロマポリシー DP2" data-item_name="ハードウェア，ソフトウェア，通信ネットワーク・システムの専⾨基盤知識を修得し，実験・実習・演習を通してその知識を活⽤し，創造的技術開発に応⽤・実践できる　">
+                        <span id="learning_0_display">ディプロマポリシー DP2</span>
+                        <span id="learning_0_open" class="btn btn-sm missionOpenBtn" style="background-color:purple;color:white;">説明</span>
+                        <span id="learning_0_close" class="btn btn-sm btn-danger missionCloseBtn hide">閉じる</span>
+                    </div>
+                
+                
+                    <div style="margin-bottom:1rem;" data-key="other_1" data-info="ディプロマポリシー 1" data-item_name="電気電子工学，情報工学，通信ネットワークの知識，技術を総合的に身につけ，それらを応用したものづくりができる。">
+                        <span id="other_1_display">ディプロマポリシー 1</span>
+                        <span id="other_1_open" class="btn btn-sm missionOpenBtn" style="background-color:purple;color:white;">説明</span>
+                        <span id="other_1_close" class="btn btn-sm btn-danger missionCloseBtn hide">閉じる</span>
+                    </div>
+                
+
+    </div>
+
+    <h3 class="bg-info text-center">教育方法等</h3>
+    <div style="background-color:white;">
+      <b style="font-size: 15px">概要:</b><br />
+      <div>
+          基本的な電気現象についての説明と各種の法則と計算法の正確な扱いを理解する。授業では座学と平行して、電気実験装置などによって掲示・実演を行いながら電気に関心を持たせ、家庭や社会生活に溢れている個々の事例をについても説明を行う。
+      </div>
+      <b style="font-size:15px">授業の進め方・方法:</b><br />
+      <div>
+          電気の基礎に関する基礎的技術について講ずる。教員単独による講義を実施する。実験やシミュレーションを取り入れ、視覚的にわかりやすい講義になるよう努める。<br />事前に行う準備学習：前回の講義の復習および予習を行ってから授業に臨むこと。<br />（授業外学習・事前）授業内容を予習しておく。 <br />（授業外学習・事後）授業内容に関する課題を解く。 
+      </div>
+      <b style="font-size:15px">注意点:</b><br />
+      <div>
+          （定期試験）<br />試験の成績を100％として評価する。学期毎の評価は中間試験と期末試験の評価の平均とする。<br />本科目では、５０点以上の評価で単位を認定する。評価が５０点に満たない者は、願い出により追認試験を受けることができる。<br />追認試験の結果、単位の修得が認められた者にあっては、その評価を５０点とする。<br />（授業）<br />・授業の進捗状況により授業内容を追加、削減、入替える場合がある。
+      </div>
+    </div>
+
+        
+    <h3 class="bg-info text-center">授業の属性・履修上の区分</h3>
+    <div style="background-color:white;">
+        <table class="table">
+            <tbody>
+                <tr>
+                    <td style="border: 0px none;">
+                        <div class="">
+                            <input onclick="return false;" id="MainContent_SubjectSyllabus_isActiveLearning" type="checkbox" name="ctl00$MainContent$SubjectSyllabus$isActiveLearning" checked="checked" />
+                            アクティブラーニング
+                        </div>
+                    </td>
+                    <td style="border: 0px none;">
+                        <div class="">
+                            <input onclick="return false;" id="MainContent_SubjectSyllabus_isAidedByICT" type="checkbox" name="ctl00$MainContent$SubjectSyllabus$isAidedByICT" checked="checked" />
+                            ICT 利用
+                        </div>
+                    </td>
+                    <td style="border: 0px none;">
+                        <div class="">
+                            <input onclick="return false;" id="MainContent_SubjectSyllabus_isApplicableForRemoteClass" type="checkbox" name="ctl00$MainContent$SubjectSyllabus$isApplicableForRemoteClass" checked="checked" />
+                            遠隔授業対応
+                        </div>
+                    </td>
+                    <td style="border: 0px none;">
+                        <div class="">
+                            <input onclick="return false;" id="MainContent_SubjectSyllabus_isInstructorProfessionallyExperienced" type="checkbox" name="ctl00$MainContent$SubjectSyllabus$isInstructorProfessionallyExperienced" />
+                            実務経験のある教員による授業
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="4" style="border: 0px none;">
+                        <div class="">
+                            
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <h3 class="bg-info text-center">授業計画</h3>
+    <table class="table table-bordered no-padding" style="background-color:white;" id="lessonsTable">
+        <tr class="bg-success">
+            <th></th>
+            <th></th>
+            <th>週</th>
+            <th>授業内容</th>
+            <th>週ごとの到達目標</th>
+        </tr>
+        
+        
+            <tr>
+                <th rowspan="19" class="bg-danger">後期</th>
+            </tr>
+            
+                <tr>
+                    <th rowspan="9" class="bg-" style="width:60px;">3rdQ</th>
+                </tr>
+                <tr>
+                    <th class="week_number">1週</th>
+                    <td>シラバスの説明<br />電子と電流</td>
+                    <td>シラバスの学習内容について説明する<br />自由電子の移動と電流について説明できる<input type="hidden" name="ctl00$MainContent$SubjectSyllabus$hiddenLessonTarget17" id="MainContent_SubjectSyllabus_hiddenLessonTarget17" value=",053010101,053060201" />
+                    </td>
+                </tr>
+                <tr>
+                    <th class="week_number">2週</th>
+                    <td>直流回路の計算</td>
+                    <td>抵抗の直列接続、並列接続回路についてその合成抵抗、回路の電流などの計算方法について説明できる<input type="hidden" name="ctl00$MainContent$SubjectSyllabus$hiddenLessonTarget18" id="MainContent_SubjectSyllabus_hiddenLessonTarget18" value=",053010102" />
+                    </td>
+                </tr>
+                <tr>
+                    <th class="week_number">3週</th>
+                    <td>直並列回路の計算</td>
+                    <td>抵抗の直並列接続についてその合成抵抗、回路の電流などの計算方法について説明できる<input type="hidden" name="ctl00$MainContent$SubjectSyllabus$hiddenLessonTarget19" id="MainContent_SubjectSyllabus_hiddenLessonTarget19" />
+                    </td>
+                </tr>
+                <tr>
+                    <th class="week_number">4週</th>
+                    <td>キルヒホッフの法則１</td>
+                    <td>キルヒホッフの法則を活用した回路の連立方程式の立て方について説明できる<input type="hidden" name="ctl00$MainContent$SubjectSyllabus$hiddenLessonTarget20" id="MainContent_SubjectSyllabus_hiddenLessonTarget20" value=",053010201" />
+                    </td>
+                </tr>
+                <tr>
+                    <th class="week_number">5週</th>
+                    <td>キルヒホッフの法則２</td>
+                    <td>キルヒホッフの法則を活用した回路の連立方程式の立て方と電流の向きについて説明できる<input type="hidden" name="ctl00$MainContent$SubjectSyllabus$hiddenLessonTarget21" id="MainContent_SubjectSyllabus_hiddenLessonTarget21" value=",053010201" />
+                    </td>
+                </tr>
+                <tr>
+                    <th class="week_number">6週</th>
+                    <td>導体の抵抗</td>
+                    <td>導体の抵抗は、その物質の材質や形状によって決まることについて説明できる<input type="hidden" name="ctl00$MainContent$SubjectSyllabus$hiddenLessonTarget22" id="MainContent_SubjectSyllabus_hiddenLessonTarget22" />
+                    </td>
+                </tr>
+                <tr>
+                    <th class="week_number">7週</th>
+                    <td>いろいろな抵抗</td>
+                    <td>様々な形状・種類の抵抗器について説明できる<input type="hidden" name="ctl00$MainContent$SubjectSyllabus$hiddenLessonTarget23" id="MainContent_SubjectSyllabus_hiddenLessonTarget23" />
+                    </td>
+                </tr>
+                <tr>
+                    <th class="week_number">8週</th>
+                    <td>中間試験</td>
+                    <td>中間試験<input type="hidden" name="ctl00$MainContent$SubjectSyllabus$hiddenLessonTarget24" id="MainContent_SubjectSyllabus_hiddenLessonTarget24" />
+                    </td>
+                </tr>
+            
+                <tr>
+                    <th rowspan="9" class="bg-" style="width:60px;">4thQ</th>
+                </tr>
+                <tr>
+                    <th class="week_number">9週</th>
+                    <td>電力と電力量</td>
+                    <td>電力・電力量の意味を理解し、身近な電気機器の電力使用量を説明できる<input type="hidden" name="ctl00$MainContent$SubjectSyllabus$hiddenLessonTarget25" id="MainContent_SubjectSyllabus_hiddenLessonTarget25" />
+                    </td>
+                </tr>
+                <tr>
+                    <th class="week_number">10週</th>
+                    <td>電流の発熱作用と熱電気現象</td>
+                    <td>ジュール熱を利用した電気機器の例を紹介しながら、電流の発熱作用を説明できる。また電気－熱の相互変換の代表として、ゼーベック効果とペルチェ効果について説明できる<input type="hidden" name="ctl00$MainContent$SubjectSyllabus$hiddenLessonTarget26" id="MainContent_SubjectSyllabus_hiddenLessonTarget26" />
+                    </td>
+                </tr>
+                <tr>
+                    <th class="week_number">11週</th>
+                    <td>磁石と磁気</td>
+                    <td>磁気の性質や磁気に関する用語を理解し、磁極間同士に作用する力を説明できる<input type="hidden" name="ctl00$MainContent$SubjectSyllabus$hiddenLessonTarget27" id="MainContent_SubjectSyllabus_hiddenLessonTarget27" />
+                    </td>
+                </tr>
+                <tr>
+                    <th class="week_number">12週</th>
+                    <td>磁気に関するクーロンの法則</td>
+                    <td>磁気に関するクーロンの法則について説明できる<input type="hidden" name="ctl00$MainContent$SubjectSyllabus$hiddenLessonTarget28" id="MainContent_SubjectSyllabus_hiddenLessonTarget28" />
+                    </td>
+                </tr>
+                <tr>
+                    <th class="week_number">13週</th>
+                    <td>磁気誘導と磁気遮蔽</td>
+                    <td>釘が磁石に引きつけられる性質について理解し、磁石が鉄を磁化する働きについて説明できる。<input type="hidden" name="ctl00$MainContent$SubjectSyllabus$hiddenLessonTarget29" id="MainContent_SubjectSyllabus_hiddenLessonTarget29" />
+                    </td>
+                </tr>
+                <tr>
+                    <th class="week_number">14週</th>
+                    <td>磁束と磁束密度</td>
+                    <td>磁束の意味を理解し、磁束密度は単位面積あたりの磁束であることが説明できる<input type="hidden" name="ctl00$MainContent$SubjectSyllabus$hiddenLessonTarget30" id="MainContent_SubjectSyllabus_hiddenLessonTarget30" />
+                    </td>
+                </tr>
+                <tr>
+                    <th class="week_number">15週</th>
+                    <td>期末試験</td>
+                    <td>期末試験<input type="hidden" name="ctl00$MainContent$SubjectSyllabus$hiddenLessonTarget31" id="MainContent_SubjectSyllabus_hiddenLessonTarget31" />
+                    </td>
+                </tr>
+                <tr>
+                    <th class="week_number">16週</th>
+                    <td>期末試験の解答</td>
+                    <td>試験返却<input type="hidden" name="ctl00$MainContent$SubjectSyllabus$hiddenLessonTarget32" id="MainContent_SubjectSyllabus_hiddenLessonTarget32" />
+                    </td>
+                </tr>
+            
+    </table>
+
+        
+
+        <h3 class="bg-info text-center">モデルコアカリキュラムの学習内容と到達目標</h3>
+
+        <table id="MainContent_SubjectSyllabus_mccTable" class="table table-bordered no-padding" style="background-color:white;">
+		<tr class="bg-success">
+			<th colspan="2">分類</th><th>分野</th><th>学習内容</th><th>学習内容の到達目標</th><th>到達レベル</th><th>授業週</th>
+		</tr><tr>
+			<td rowspan="7">専門的能力</td><td rowspan="7">分野別の専門工学</td><td rowspan="7">電気・電子系分野</td><td rowspan="3">電気回路</td><td>電荷と電流、電圧、電力の関係を理解し、回路の計算に用いることができる。</td><td>3</td><td>後1</td>
+		</tr><tr>
+			<td>合成抵抗や分圧・分流の考え方を用いて、回路の計算ができる。</td><td>3</td><td>後2</td>
+		</tr><tr>
+			<td>キルヒホッフの法則や重ねの理等の定理を理解し、回路の電圧や電流、電力を計算できる。</td><td>2</td><td>後4,後5</td>
+		</tr><tr>
+			<td rowspan="3">電磁気</td><td>電荷及びクーロンの法則を説明でき、点電荷に働く力等を計算できる。</td><td>3</td><td></td>
+		</tr><tr>
+			<td>電流が作る磁界をアンペールの法則を用いて計算できる。</td><td>3</td><td></td>
+		</tr><tr>
+			<td>磁性体と磁化及び磁束密度を説明できる。</td><td>2</td><td></td>
+		</tr><tr>
+			<td rowspan="1">計測</td><td>SI単位系における基本単位と組立単位について説明できる。</td><td>1</td><td>後1</td>
+		</tr>
+	</table>
+
+        
+    
+    <h3 class="bg-info text-center">評価割合</h3>
+
+    <div style="overflow:auto">
+       <table id="MainContent_SubjectSyllabus_wariaiTable" class="table table-bordered no-padding" style="style:background-color:white;">
+		<tr class="bg-success">
+			<td></td><th>試験</th><th>発表</th><th>相互評価</th><th>態度</th><th>課題</th><th>その他</th><th>合計</th>
+		</tr><tr>
+			<th>総合評価割合</th><td><b>100</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>100</b></td>
+		</tr><tr>
+			<th>基礎的能力</th><td>100</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><b>100</b></td>
+		</tr><tr>
+			<th>専門的能力</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><b>0</b></td>
+		</tr><tr>
+			<th>分野横断的能力</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><b>0</b></td>
+		</tr>
+	</table>
+    </div>
+
+    </div>
+
+  </div>
+
+
+</div>
+
+    </div>
+    
+
+<script type="text/javascript">
+//<![CDATA[
+if(typeof initSyllabusScript == 'function'){ initSyllabusScript();}//]]>
+</script>
+</form>
+
+        </div>
+    </div>
+
+    <div id="footer">
+        <br />
+        <br />
+        <div class="container">
+            <p class="text-muted credit">
+                ©2014 - MCC Web Syllabus.
+            </p>
+        </div>
+    </div>
+
+    <script src="/Scripts/jquery-3.7.1.min.js"></script>
+    <script src="/Scripts/bootstrap.min.js"></script>
+    <script src="/Scripts/mcc.js?v=20190215"></script>
+    <script src="/Scripts/Grid.js"></script>
+    <script>
+      $.ajaxSetup({
+        cache: false
+      });
+    </script>
+    
+    <script>
+      $(document).ready(function () {
+          initSyllabusScript();
+      });
+    </script>
+
+
+</body>
+</html>

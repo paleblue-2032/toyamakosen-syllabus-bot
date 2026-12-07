@@ -1,0 +1,667 @@
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja">
+<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><title>
+
+</title><link href="../Content/css/bootstrap.css" rel="stylesheet" type="text/css" /><link href="../Content/font-awesome.min.css" rel="stylesheet" type="text/css" /><link href="../Content/css/Grid.css" rel="stylesheet" type="text/css" /><link href="../Content/css/mcc.css?_=20201215" rel="stylesheet" type="text/css" /><link href="../Content/css/mcc_public_theme.css?_=20150406" rel="stylesheet" type="text/css" />
+    <script src="/Scripts/jquery-3.7.1.min.js"></script>
+
+    <script>
+        (function (i, s, o, g, r, a, m) {
+            i['GoogleAnalyticsObject'] = r; i[r] = i[r] || function () {
+                (i[r].q = i[r].q || []).push(arguments)
+            }, i[r].l = 1 * new Date(); a = s.createElement(o),
+            m = s.getElementsByTagName(o)[0]; a.async = 1; a.src = g; m.parentNode.insertBefore(a, m)
+        })(window, document, 'script', '//www.google-analytics.com/analytics.js', 'ga');
+
+        ga('create', 'UA-51403293-1', 'mccdemo.cloudapp.net');
+        ga('send', 'pageview');
+        
+    </script>
+    <script>
+
+        function searchThisSite() {
+
+            
+            $("#loadingModal")[0].style.visibility = "visible";
+            
+            $("#btnSearchThisSite")[0].blur();
+
+            var querys = getUrlVars();
+            var paramString = "";
+
+            querys.forEach(function (value, index, array) {
+
+                if (value != "keyword") {
+                    paramString += "&" + value + "=" + querys[value];
+                }
+            });
+
+            var keyword = $('#siteKeyword').val();
+            var encodeKeyword = encodeURIComponent(keyword);
+
+            var pageName =  getPageName();
+            if (pageName != "PublicSearchResult") {
+                paramString += "&before_page=" + pageName;
+            }
+
+            location.href = "/Pages/PublicSearchResult.aspx?keyword=" + encodeKeyword + paramString;
+        }
+
+        $(document).ready(function () {
+
+            
+            var langSelected = $('#langSelected');
+            langSelected.change(function () {
+                
+                var addQuery = '';
+                var hrefs = location.href.split('?');
+                if (hrefs.length > 1) {
+                    addQuery = cleanQuery(hrefs[1], 'lang');
+                }
+                if (addQuery != '') {
+                    addQuery = addQuery + '&';
+                }
+                location.href = hrefs[0] + '?' + addQuery + 'lang=' + $(this).val();
+            });
+
+            
+            $('#siteKeyword').tooltip();
+        });
+
+        function getPageName() {
+            var split = window.location.pathname.split('/');
+            return split[split.length - 1];
+        }
+
+        function getUrlVars() {
+            var vars = [], hash;
+
+            var split = window.location.href.split('?');
+            if (split.length != 2) {
+                // 要素無し
+                return vars;
+            }
+
+            var hashes = split[1].split('&');
+            for (var i = 0; i < hashes.length; i++) {
+                hash = hashes[i].split('=');
+                vars.push(hash[0]);
+                vars[hash[0]] = hash[1];
+            }
+            return vars;
+        }
+
+        function cleanQuery(query, target) {
+            var arr = [];
+            $.each(query.split('&'), function (i, param) {
+                if (param.split('=')[0] != target) { arr.push(param); }
+            });
+            return arr.join('&');
+        }
+
+    </script>
+
+    
+
+
+    <!-- for dodai -->
+    
+</head>
+<body>
+    
+    <div id="wrap">
+        <!-- Loading -->
+        <div class="modal-backdrop in" id="loadingModal" tabindex="-1" style="visibility:hidden;">
+             <div style="top: 1.5%; position: absolute; left: 50%;">
+                 <div id="loadingSearchPanel" class='loading'></div>
+             </div>
+        </div>
+        <div class="navbar navbar-default navbar-fixed-top header_area" role="navigation">
+            <div class="container">
+                <div class="navbar-header">
+                    
+                    <span class="navbar-brand"><i class="glyphicon glyphicon-home"></i>高専Webシラバス</span>
+                    <div class="navbar-text navbar-text-min-none">&nbsp;&nbsp;&nbsp;&nbsp;</div>
+
+                    <table id="LanguageArea" class="navbar-brand">
+	<tr>
+		<td style="padding: 15px 15px 15px 15px;">
+                                <label id="label_langSelected" for="langSelected" class="label_language">表示言語（Language）</label>
+                            </td>
+		<td>
+                                <select name="ctl00$langSelected" id="langSelected" class="form-control">
+			<option selected="selected" value="ja">日本語</option>
+			<option value="en">English</option>
+		</select>
+                            </td>
+	</tr>
+</table>
+
+
+                    
+                    <table class="navbar-brand navbar-right" style="height:50px;">
+                        
+                        <tr id="SyllabusSearchBlankArea">
+	<td style="padding-top:6px;">
+                                 <input type="text" class="form-control" style="width:200px; visibility:hidden"/>
+                            </td>
+	<td style="padding-top:6px;">
+                                <button class="btn btn-default" style="visibility:hidden">検索</button>
+                            </td>
+</tr>
+
+                    </table>
+                    <div class="navbar-text navbar-text-min-none navbar-right">&nbsp;&nbsp;&nbsp;&nbsp;</div>
+                    <div class="navbar-collapse navbar-brand navbar-right">
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        <div class="page-header">
+
+            <ol class="breadcrumb">
+                <li><a href="/Pages/PublicSchools?lang=ja"><i class="glyphicon glyphicon-home"></i>ホーム</a></li>
+                
+
+    <li>
+        <a href="./PublicDepartments?school_id=17&lang=ja">
+            富山高等専門学校
+        </a>
+    </li>
+    <li>
+
+        
+        <a href="./PublicSubjects?school_id=17&department_id=21&year=2026&lang=ja">
+            エコデザイン工学専攻 
+        </a>
+        
+        
+    </li>
+    <li>
+        言語と文化
+    </li>
+
+
+            </ol>
+            <div id="AlertMessage" class="alert alert-danger" style="display:none;">
+            </div>
+        </div>
+        <div class="container" style="margin-left:50px;margin-right:50px;width:90%;">
+            
+
+
+    <div class="mcc-title-bar">
+        <div class="row">
+            <div class="col-md-6">
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <h1>言語と文化</h1>
+                    </div>
+                    <div class="col-md-6"></div>
+                </div>
+
+            </div>
+
+            <div class="col-md-4 mcc-page-actions">
+                <div class="btn-group" style="margin-top:6px;">
+                    <button type="button" class="btn btn-sm btn-primary dropdown-toggle" data-toggle="dropdown" aria-expanded="false" style="height:auto;">
+                        PDF
+                        <span class="caret"></span>
+                    </button>
+                    <ul class="dropdown-menu text-left" role="menu">
+                        <li>
+                            <a class="" target="_blank" role="menuitem"
+                                href="/Pages/SyllabusPDF?school_id=17&department_id=21&subject_id=&year=2021&lang=ja&subject_code=0001&preview=False&type=start&attachment=false">
+                                表示
+                            </a>
+                        </li>
+                         <li>
+                             <a class="" target="_blank" role="menuitem"
+                                href="/Pages/SyllabusPDF?school_id=17&department_id=21&subject_id=&year=2021&lang=ja&subject_code=0001&preview=False&type=start&attachment=true">
+                                保存
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <form method="post" action="./PublicSyllabus?school_id=17&amp;department_id=21&amp;subject_code=0001&amp;year=2021&amp;lang=ja" id="asp_form">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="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XzJfb3BlbmQCAg8VAQ1qYWJlZV8yX2Nsb3NlZAIDDw8WAh8BBfgD54++5Luj6Kqe44Gu6KmV6KuW44Gu6Kqt6Kej44KS6YCa44GY44Gm44CB44CM6KiA6Kqe44Go44Gv5L2V44GL44CN44Gr44Gk44GE44Gm55CG6Kej44GX44Gf5b6M44CB5pel5pys44Gu5Y+k5YW45paH5a2m44Gu5YW35L2T55qE44Gq44OG44Kt44K544OI44KS44GE44GP44Gk44GL6Kqt6Kej44GX44CB5o6b6Kme44Gq44Gp44Gu5Y+k5Luj6Kqe44Gr54m55b6055qE44Gq44GT44Go44Gw44Gu5YiG5p6Q44KS6YCa44GX44Gm44CB5Lq66ZaT44Go44GT44Go44Gw44Go44Gu6Zai44KP44KK44Gu5rex44GV44Gr44Gk44GE44Gm44CB55CG6Kej44KS5rex44KB44KL44CC44Gd44GX44Gm44CB44GT44GG44GX44Gf5Lq66ZaT44Go44GT44Go44Gw44Gu6Zai44KP44KK44Gu5rex44GV44GM44CB54++5Luj44Gr44GK44GE44Gm44Gv5aSx44KP44KM44Gk44Gk44GC44KL44GT44Go44Gr44Gk44GE44Gm44CB6Ieq5YiG44Gq44KK44Gu5ZWP6aGM5oSP6K2Y44KS5oyB44Gj44Gm6ICD44GI44KL44CCZGQCBA8PFgIfAQX4AeaLheW9k+iAheOBq+OCiOOCi+ism+e+qeOAgea8lOe/kgrnkIbop6PluqbjgpLnorroqo3jgZnjgovnorroqo3jg4bjgrnjg4jjgpLmjojmpa3mmYLjgavpganlrpzlrp/mlr3jgZnjgovjgZPjgajjgYzjgYLjgovjgIIK5LqL5YmN44Gr5o6I5qWt5YaF5a6544KS5LqI57+S44GZ44KL44GT44Go44KE44CB5LqL5b6M44Gr5b6p57+S44Go44GX44Gm44Gu6Kqy6aGM44Gr5Y+W44KK57WE44KA44GT44Go44GM5rGC44KB44KJ44KM44KL44CCZGQCBQ8PFgIfAQX5COODhuOCreOCueODiOOBruOBhOOBj+OBpOOBi+OBr+WPpOaWh+OBoOOBjOOAgeePvuS7o+OBrueQhuezu+WtpueUn+OBruiqreOBv+OChOOBmeOBleOCkuiAg+OBiOOBpuOAgeePvuS7o+iqnuios+OCkuOBr+OBmOOCgeOAgeOBleOBvuOBluOBvuOBquW9ouOBp+OBruWPguiAg+ODu+ijnOWKqeizh+aWmeOCkuaPkOekuuOBmeOCi+OBpOOCguOCiuOBp+OBguOCi+OAguaBkOOCjOOBmuOAgeirpuOCgeOBmuOAgeWPpOS7o+OBruOBk+OBqOOBsOOBqOOAgeOBmOOBo+OBj+OCiuS7mOOBjeWQiOOBo+OBpuOAgeWFt+S9k+eahOOBquS6i+eJqeOBqOS6uumWk+OBruW/g+OBqOOBjOe3iuWvhuOBq+mWouOCj+OCiuWQiOOBo+OBpuOBhOOCi+WPpOS7o+OBruOBk+OBqOOBsOOBjOOAgeaFjOOBn+OBoOOBl+OBj+a2iOiyu+OBleOCjOOAgeOBmeOBo+OBi+OCiuS6uuOAheOBruS/oemgvOOCkuWkseOBhOOBpOOBpOOBguOCi+ePvuS7o+OBruOBk+OBqOOBsOOBqOOBr+mBleOBo+OBpuOBhOOCi+OBk+OBqOOCkuWun+aEn+OBl+OBpuOBu+OBl+OBhOOAguOBneOBk+OBi+OCieOAgeengeOBn+OBoeOBjOS7iuW+jOOBqeOBruOCiOOBhuOBq+OBk+OBqOOBsOOBqOS7mOOBjeWQiOOBo+OBpuOChuOBkeOBsOOCiOOBhOOBruOBi+OBjOimi+OBiOOBpuOBj+OCi+OBr+OBmuOBp+OBguOCi+OAguWtpuS/ruWNmOS9jeOBruOBn+OCgeOAgTYw5pmC6ZaT55u45b2T44Gu5o6I5qWt5aSW5a2m57+S44GM5b+F6KaB44Gn44GC44KL44CC77yI5o6I5qWt5aSW5a2m57+S44O75LqL5YmN77ya5o6I5qWt5YaF5a6544KS5LqI57+S44GZ44KL44CC5o6I5qWt5aSW5a2m57+S44O75LqL5b6M77ya6YCx44GU44Go44Gu5Yiw6YGU55uu5qiZ44Gr6KiY44GV44KM44Gf5o6I5qWt5YaF5a6544Gr6Zai44GZ44KL6Kqy6aGM44Gr5Y+W44KK57WE44KA44CC6Kqy6aGM44Gu44GE44GP44Gk44GL44Gr44Gk44GE44Gm44Gv44CB44Os44Od44O844OI44Go44GX44Gm6KmV5L6h44GZ44KL44CC77yJ44Gq44GK44CB5a2m55Sf44Gu55CG6Kej5bqm44Gr44KI44KK44CB6YGp5a6c5o6I5qWt6KiI55S744Gv5aSJ5pu044GV44KM44KL44GT44Go44GM44GC44KL44CC44G+44Gf44CB5oiQ57i+6KmV5L6h44Gv44Os44Od44O844OI6Kqy6aGM44KS5Li744Go44GZ44KL44CCZGQCBg8PFgIfAWVkZAIHDw8WAh8BZWRkAggPEA8WAh4HQ2hlY2tlZGhkZGRkAgkPEA8WAh8GaGRkZGQCCg8QDxYCHwZnZGRkZAILDxAPFgIfBmhkZGRkAgwPDxYEHwFlHglNYXhMZW5ndGgCBWRkAg0PFgIfAGgWBGYPFgIfAGgWMGYPDxYCHwFlZGQCAQ8PFgIfAWVkZAICDxYCHgVWYWx1ZWVkAgMPDxYCHwFlZGQCBA8PFgIfAWVkZAIFDxYCHwhlZAIGDw8WAh8BZWRkAgcPDxYCHwFlZGQCCA8WAh8IZWQCCQ8PFgIfAWVkZAIKDw8WAh8BZWRkAgsPFgIfCGVkAgwPDxYCHwFlZGQCDQ8PFgIfAWVkZAIODxYCHwhlZAIPDw8WAh8BZWRkAhAPDxYCHwFlZGQCEQ8WAh8IZWQCEg8PFgIfAWVkZAITDw8WAh8BZWRkAhQPFgIfCGVkAhUPDxYCHwFlZGQCFg8PFgIfAWVkZAIXDxYCHwhlZAIBDxYCHwBoFjBmDw8WAh8BZWRkAgEPDxYCHwFlZGQCAg8WAh8IZWQCAw8PFgIfAWVkZAIEDw8WAh8BZWRkAgUPFgIfCGVkAgYPDxYCHwFlZGQCBw8PFgIfAWVkZAIIDxYCHwhlZAIJDw8WAh8BZWRkAgoPDxYCHwFlZGQCCw8WAh8IZWQCDA8PFgIfAWVkZAINDw8WAh8BZWRkAg4PFgIfCGVkAg8PDxYCHwFlZGQCEA8PFgIfAWVkZAIRDxYCHwhlZAISDw8WAh8BZWRkAhMPDxYCHwFlZGQCFA8WAh8IZWQCFQ8PFgIfAWVkZAIWDw8WAh8BZWRkAhcPFgIfCGVkAg4PZBYEZg9kFiBmDw8WAh8BBVLjgqzjgqTjg4Djg7PjgrkK77yP44CM6KiA6Kqe44Go44Gv5L2V44GL44CN4pGg6Yi05pyo5a2d5aSr44CM44KC44Gu44Go44GT44Go44Gw44CNZGQCAQ8PFgIfAQWHA+aOiOalreOBruebrueahOOAgemAsuOCgeaWueOAgeipleS+oeaWueazleOBquOBqeOBq+OBpOOBhOOBpuOAgeeQhuino+OBl+iqrOaYjuOBp+OBjeOCi+OAgu+8j+ePvuS7o+OBruipleirluOBruiqreino+OCkumAmuOBmOOBpuOAgeOAjOOCguOBruOAjeOBqOOAjOOBk+OBqOOBsOOAjeOBrumWouS/guODu+OAjOOBk+OBqOOBsOOAjeOBqOS4lueVjOiqjeitmOOBrumWouS/guOBq+OBpOOBhOOBpueQhuino+OBl+OAgeiogOiqnuOBruapn+iDveOChOaAp+izquOBq+OBpOOBhOOBpuiqrOaYjuOBp+OBjeOCi+OAggrmjojmpa3lpJblrabnv5Ljg7vkuovlvozvvJrlpJrlkoznlLDokYnlrZDjgIzjgI7jgbXjgajjgI/jgajjgI7mgJ3jgo/jgZrjgI/jgI3jga7mlofnq6Djga7oqq3op6PjgIJkZAIDDw8WAh8BBTnjgIzoqIDoqp7jgajjga/kvZXjgYvjgI3ikaHlhoXnlLDmqLnjgIzku5bogIXjga7oqIDokYnjgI1kZAIEDw8WAh8BBakB5LuW6ICF44Gu6KiA6Kqe44O75LuW44Gu6KiA6Kqe44KS5a2m44G25oSP576p44Gr44Gk44GE44Gm44CB6Kqs5piO44Gn44GN44KL44CCCuaOiOalreWkluWtpue/kuODu+S6i+W+jO+8muWkmuWSjOeUsOiRieWtkOOBruOAjOWbveWig+OCkui2iuOBiOOCi+OBk+OBqOOBsOOAjeOBruiqreino+OAgmRkAgYPDxYCHwEFQOOAjOiogOiqnuOBqOOBr+S9leOBi+OAjeKRouWGheeUsOaoueOAjOOBk+OBqOOBsOOBqOOBr+S9leOBi+OAjQpkZAIHDw8WAh8BBY4B6KiA6Kqe44Gu5oCn6LOq44O75qmf6IO944Gr44Gk44GE44Gm55CG6Kej44GX44CB6Kqs5piO44Gn44GN44KL44CCCuaOiOalreWkluWtpue/kuODu+S6i+W+jO+8muawuOS6leWdh+OBruOAjOODnuODs+OCrOOBruWTsuWtpuOAjeOBruiqreino+OAgmRkAgkPDxYCHwEFJOOAjOiogOiqnuOBqOOBr+S9leOBi+OAjeKRo+OBvuOBqOOCgWRkAgoPDxYCHwEFggHoqIDoqp7jgajjga/jganjgYbjgYTjgYbjgoLjga7jgYvjgIHmlbTnkIbjgZfjgabjgb7jgajjgoHjgovjgZPjgajjgYzjgafjgY3jgovjgIIK5o6I5qWt5aSW5a2m57+S44O75LqL5b6M77ya44Os44Od44O844OI6Kqy6aGM44CCZGQCDA8PFgIfAQVZ6Jek5Y6f6YGT57ax5q+N44CO6Jy76JuJ5pel6KiY44CP5Lit5be744Gu5aSp56aE77ySKDk3MSnlubTvvJLmnIjjgYrjgojjgbPvvJbmnIjjga7mnaHikaBkZAINDw8WAh8BBf4C44CO6Jy76JuJ5pel6KiY44CP44Gu5paH5a2m5Y+y55qE44Gq55+l6K2Y44Gr44Gk44GE44Gm44CB6Kqs5piO44Gn44GN44KL44CC5b2T6Kmy44Gu5aC06Z2i44Gu5YmN5b6M44Gu5aSr5aa744Gu54q25rOB44Gr44Gk44GE44Gm44CB5b2T5pmC44Gu44CM6YCa44Gy5ama44CN44Gu57+S5L+X44KC5L2144Gb44Gm44CB6Kqs5piO44Gn44GN44KL44CC5b2T6Kmy5aC06Z2i44Gu5Y+k6Kqe44Gu5oSP5ZGz44KS55CG6Kej44GX44CB5aC06Z2i5YaF5a6544KS6Kqs5piO44Gn44GN44KL44CCCuaOiOalreWkluWtpue/kuODu+S6i+W+jO+8muethuiAheOBruatjOOAjOOBleOCgOOBl+OCjeOBru+9nuOAjeOBruino+mHiO+8iOePvuS7o+iqnuios++8ieOCkuiqv+OBueOCi+OAgmRkAg8PDxYCHwEFWeiXpOWOn+mBk+e2seavjeOAjuicu+ibieaXpeiomOOAj+S4reW3u+OBruWkqeemhO+8kig5NzEp5bm077yS5pyI44GK44KI44Gz77yW5pyI44Gu5p2h4pGhZGQCEA8PFgIfAQW8AuOBquOBnOethuiAheOBruOAjOOBleOCgOOBl+OCjeOBruOAjeatjOOBruiqnuOBruino+mHiOOBjOWVj+mhjOOBq+OBquOCi+OBruOBi+OAgeiqrOaYjuOBp+OBjeOCi+OAguOAjOOBleOCgOOBl+OCjeOAjeOBruOAjOetteOAjeOBqOOBr+OBqeOBhuOBhOOBhuOCguOBruOBi+OAgeOBleOBvuOBluOBvuOBquWSjOatjOOBrueUqOS+i+OBi+OCieeQhuino+OBl+OAgeiqrOaYjuOBp+OBjeOCi+OAggrmjojmpa3lpJblrabnv5Ljg7vkuovlvozvvJrjgIznrbXjgI3jga7lkozmrYzjga7nlKjkvovjgavpoLvlh7rjgZnjgovli5XoqZ7jgpLoqr/jgbnjgovjgIJkZAISDw8WAh8BBVnol6Tljp/pgZPntrHmr43jgI7onLvom4nml6XoqJjjgI/kuK3lt7vjga7lpKnnpoTvvJIoOTcxKeW5tO+8kuaciOOBiuOCiOOBs++8luaciOOBruadoeKRomRkAhMPDxYCHwEF/gLjgIznrbXjgI3jga7lsZ7mgKfjgavjgaTjgYTjgabnkIbop6PjgZfjgZ/kuIrjgafjgIHjgZ3jgozjgpLjgIzmlbfjgY/jgI3ooYzngrrjgoTjgIzov5TjgZnjgI3ooYzngrrjgYzjganjgYbjgYTjgYbmhI/lkbPjgpLmjIHjgaTjga7jgYvjgIHoqqzmmI7jgafjgY3jgovjgILmtLvlrZfmnKzjga7lupXmnKzjga7ooajoqJjjgpLnorroqo3jgZfjgZ/kuIrjgafjgIHpgJroqqzjgajjga/nlbDjgarjgovjgIzjgYrjgYvjgoDjgI3jga7op6Pph4jjga7lj6/og73mgKfjgavjgaTjgYTjgabjgIHoqqzmmI7jgafjgY3jgovjgIIK5o6I5qWt5aSW5a2m57+S44O75LqL5b6M77ya44CM44KS44GP44CN44Go44GE44GG5YuV6Kme44Gu5oSP5ZGz44KS6Kq/44G544Gm44GK44GP44CCZGQCFQ8PFgIfAQVZ6Jek5Y6f6YGT57ax5q+N44CO6Jy76JuJ5pel6KiY44CP5Lit5be744Gu5aSp56aE77ySKDk3MSnlubTvvJLmnIjjgYrjgojjgbPvvJbmnIjjga7mnaHikaNkZAIWDw8WAh8BBbUB562G6ICF44Gu44CM44GV44KA44GX44KN44Gu44CN44Gu5q2M44GM44CB44Gp44Gu44KI44GG44Gq5oSP5ZGz44KS44KC44Gj44Gm6Kmg44G+44KM44Gm44GE44Gf44Gu44GL44KS55CG6Kej44GX44CB6Kqs5piO44Gn44GN44KL44CCCuaOiOalreWkluWtpue/kuODu+S6i+W+jO+8muODrOODneODvOODiOiqsumhjOOAgmRkAgEPZBYgZg8PFgIfAQVO44CO5YWt5p2h5paO6Zmi54mp6Kqe5q2M5ZCI44CP5omA5Y+O44Gu44CO44GC44KE44KB44GG44KJ44KE44KA5Lit57SN6KiA44CP4pGgZGQCAQ8PFgIfAQWBA+WkqeWWnOS4iSgxMDU1KeW5tOS6lOaciOS4ieaXpeOBq+mWi+WCrOOBleOCjOOBn+OAjuWFreadoeaWjumZoueJqeiqnuatjOWQiOOAj+OBruaWh+WtpuWPsueahOOBquaEj+e+qeOBq+OBpOOBhOOBpueQhuino+OBl+OAgeiqrOaYjuOBp+OBjeOCi+OAguOBk+OBruOAjuatjOWQiOOAj+OBq+aui+OBleOCjOOBn+WSjOatjOOBqOOAgeOBk+OBruOBqOOBjeOBq+aWsOS9nOOBleOCjOOBn+eJqeiqnuS9nOWTgeOBrumWouS/guOBq+OBpOOBhOOBpueQhuino+OBl+OAgeiqrOaYjuOBp+OBjeOCi+OAggrmjojmpa3lpJblrabnv5Ljg7vkuovlvozvvJrkupTmnIjkupTml6Xjga7nr4Dlj6XjgajjgYLjgoTjgoHojYnjga7plqLkv4LjgavjgaTjgYTjgaboqr/jgbnjgabjgYrjgY/jgIJkZAIDDw8WAh8BBU7jgI7lha3mnaHmlo7pmaLnianoqp7mrYzlkIjjgI/miYDlj47jga7jgI7jgYLjgoTjgoHjgYbjgonjgoTjgoDkuK3ntI3oqIDjgI/ikaFkZAIEDw8WAh8BBbcD44CM44GC44KE44KB6I2J44CN44KS44KB44GQ44KL5b2T5pmC44Gu57+S5L+X44Gr44Gk44GE44Gm55CG6Kej44GX44CB6Kqs5piO44Gn44GN44KL44CC5pWj5L2a44GX44Gf54mp6Kqe44CO44GC44KE44KB44GG44KJ44KE44KA5Lit57SN6KiA44CP44Gu5b6p5YWD44GZ44KL5omL5o6b44GL44KK44Go44Gq44KL44CB44CM44GC44KE44KB44GQ44GV44Gq44G544Gm44Gu44Gk44G+44Go44G/44KL44KI44KK44Gv44KI44Gp44Gu44Gr44Gu44GT44KL44Gt44KS44Gf44Gl44Gt44Gw44KE44CN44Gu5ZKM5q2M44Gu54++5Luj6Kqe6Kiz44GM44Gn44GN44KL44CCCuaOiOalreWkluWtpue/kuODu+S6i+W+jO+8muOAjOOBguOChOOCgeOAjeOBqOOAjOOBhuOCieOChOOCgOOAjeOBruiqnuWPpeOCkuacieOBmeOCi+WSjOatjOOBrueUqOS+i+OCkuiqreOCk+OBp+OBiuOBj+OAgmRkAgYPDxYCHwEFTuOAjuWFreadoeaWjumZoueJqeiqnuatjOWQiOOAj+aJgOWPjuOBruOAjuOBguOChOOCgeOBhuOCieOChOOCgOS4ree0jeiogOOAj+KRomRkAgcPDxYCHwEFrQXmlaPkvZrjgZfjgZ/nianoqp7jga7poYzlkI3jgafjgYLjgovjgIHjgIzjgYLjgoTjgoHvvIjojYnvvInjgI3jgpLjgIzjgYbjgonjgoTjgoDjgI3jgajjgYTjgYbjgZPjgajjga/jganjgYbjgYTjgYbjgZPjgajjgarjga7jgYvjg7vjgIzjgYLjgoTjgoHjgI3jga7lsZ7mgKfjga7kvZXjgpLjgIzjgYbjgonjgoTjgoDjgI3jga7jgYvjgavjgaTjgYTjgabjgIHjgIzjgYLjgoTjgoHjgI3jgIzjgYbjgonjgoTjgoDjgI3jga7oqp7lj6XjgpLmnInjgZnjgovku5bjga7lkozmrYzjga7nlKjkvovjgYvjgonmjqjmuKzjgZfjgIHoqqzmmI7jgafjgY3jgovjgIIK5o6I5qWt5aSW5a2m57+S44O75LqL5b6M77ya6aGM5ZCN44Gu44CM44GG44KJ44KE44KA44CN44Go5ZKM5q2M44Gu44CM772e44Gw44KE44CN44GM44CB5Li75Lq65YWs44Go44GK44G844GX44GN44CM5Lit57SN6KiA44CN44Gu5b+D5oOF44KS6KGo54++44GZ44KL44KC44Gu44Go6ICD44GI44KL44Go44CB44CM576o5pyb44CN44Go44CM6aGY5pyb44CN44Go44GE44GG44CM5Lit57SN6KiA44CN44Gu44CM5pyb44G/44CN44KS6KGo44GX44Gm44GE44KL44GT44Go44Gr44Gq44KL44GM44CB44GT44Gu5LqM44Gk44Gu44CM5pyb44G/44CN44Gv44Gp44Gu44KI44GG44Gr6Zai5L+C44GX44Gm44GE44KL44Gu44GL44CB6ICD44GI44Gm44GK44GP44CCZGQCCQ8PFgIfAQVO44CO5YWt5p2h5paO6Zmi54mp6Kqe5q2M5ZCI44CP5omA5Y+O44Gu44CO44GC44KE44KB44GG44KJ44KE44KA5Lit57SN6KiA44CP4pGjZGQCCg8PFgIfAQXSA+mhjOWQjeOBruOAjOOBhuOCieOChOOCgOOAjeOBqOWSjOatjOOBruOAjO+9nuOBsOOChOOAjeOBi+OCieOAgeS4u+S6uuWFrOOBruOAjOS4ree0jeiogOOAjeOBruW/g+aDheOCkuWQiOeQhueahOOBq+aOqOa4rOOBl+OAgeiqrOaYjuOBp+OBjeOCi+OAguOAjOOCiOOBqeOBruOBq+OBruOBk+OCi+OBreOAjeOBqOavlOi8g+OBleOCjOOCi+OAgeOAjOOBquOBueOBpuOBruOBpOOBvuOAjeOBqOOBr+OBqeOBhuOBhOOBhuOBk+OBqOOBi+OAgeS7luOBruWSjOatjOOBrueUqOS+i+OBi+OCieiAg+OBiOOBpuOAgeiqrOaYjuOBp+OBjeOCi+OAggrmjojmpa3lpJblrabnv5Ljg7vkuovlvozvvJrojYnjga7jgIzmoLnjgI3jgpLjgIzliIjjgovjgI3jgZPjgajjgYzjgIHjgIzmjpvoqZ7jgI3jgajjgZfjgablkKvmhI/jgZnjgovjgoLjgYbjgbLjgajjgaTjga7mhI/lkbPjgajjga/kvZXjgYvjgIHogIPjgYjjgabjgY/jgovjgIJkZAIMDw8WAh8BBU7jgI7lha3mnaHmlo7pmaLnianoqp7mrYzlkIjjgI/miYDlj47jga7jgI7jgYLjgoTjgoHjgYbjgonjgoTjgoDkuK3ntI3oqIDjgI/ikaRkZAINDw8WAh8BBYoD6I2J44Gu44CM5qC544CN44KS44CM5YiI44KL44CN44GT44Go44Go44CM5Luu44KK44CN44Go44Gu6Zai5L+C44Gr44Gk44GE44Gm44CB5LuW44Gu55So5L6L44GL44KJ6ICD44GI44Gm44CB5ZCI55CG55qE44Gq6Kqs5piO44GM44Gn44GN44KL44CC44CM44Gq44G544Gm44Gu44Gk44G+44CN44GM44Gq44Gc5ZCm5a6a55qE44Gq5oSP5ZGz44KS5biv44Gz44KL44Gu44GL44CB6Kqs5piO44Gn44GN44KL44CCCuaOiOalreWkluWtpue/kuODu+S6i+W+jO+8muOAjOOCiOOBqeOBruOBq+OBruOBk+OCi+OBreOAjeOBrumDqOWIhuOBjOOAgeOAjOaOm+ipnuOAjeOBqOOBl+OBpuWQq+aEj+OBmeOCi+OCguOBhuOBsuOBqOOBpOOBruaEj+WRs+OBqOOBr+S9leOBi+OAgeiAg+OBiOOBpuOBj+OCi+OAgmRkAg8PDxYCHwEFTuOAjuWFreadoeaWjumZoueJqeiqnuatjOWQiOOAj+aJgOWPjuOBruOAjuOBguOChOOCgeOBhuOCieOChOOCgOS4ree0jeiogOOAj+KRpWRkAhAPDxYCHwEFrAHjgIzjgojjganjga7jgavjga7jgZPjgovjga3jgI3jgajjga/jganjgYbjgYTjgYbjgZPjgajjgarjga7jgYvjgIHku5bjga7lkozmrYzjga7nlKjkvovjgYvjgonogIPjgYjjgabjgIHoqqzmmI7jgafjgY3jgovjgIIK5o6I5qWt5aSW5a2m57+S44O75LqL5b6M77ya44Os44Od44O844OI6Kqy6aGM44CCZGQCEg8PFgIfAQUk44G+44Go44KB77yP44Os44Od44O844OI6Kqy6aGM5o+Q5Ye6ZGQCEw8PFgIfAQWBAeiogOiqnuOBruapn+iDveOChOaAp+izquOAgeWPpOS7o+OBruOBk+OBqOOBsOOBqOePvuS7o+OBruOBk+OBqOOBsOOBruOBguOCiuOCiOOBhuOBrumBleOBhOOBquOBqeOBq+OBpOOBhOOBpuOAgeiqrOaYjuOBp+OBjeOCi+OAgmRkAhUPDxYCHwEFG+ODrOODneODvOODiOi/lOWNtOOBqOism+iplWRkAhYPDxYCHwEF6AHov5TljbTjgZXjgozjgZ/jg6zjg53jg7zjg4jjgajjgZ3jga7orJvoqZXjgYvjgonjgIHnj77ku6Pjga7jgZPjgajjgbDjgYvjgonlpLHjgo/jgozjgaTjgaTjgYLjgovjgoLjga7jgpLjganjga7jgojjgYbjgavjgZfjgZ/jgonlm57lvqnjgafjgY3jgovjga7jgYvjgajjgYTjgYbllY/poYzjgavjgaTjgYTjgabjgIHoh6rliIbjgarjgorjga7ogIPjgYjjgpLmjIHjgaTjgZPjgajjgYzjgafjgY3jgovjgIIKZGQCDw8PFgQfAgUfdGFibGUgdGFibGUtYm9yZGVyZWQgbm8tcGFkZGluZx8DAgIWAh8EBRdiYWNrZ3JvdW5kLWNvbG9yOndoaXRlOxYCAgEPZBYIZg8PFgIeB1Jvd1NwYW4CD2RkAgEPDxYCHwkCD2RkAgIPDxYCHwkCD2RkAgMPDxYCHwkCD2RkAhAPDxYEHwIFH3RhYmxlIHRhYmxlLWJvcmRlcmVkIG5vLXBhZGRpbmcfAwICFgIfBAUdc3R5bGU6YmFja2dyb3VuZC1jb2xvcjp3aGl0ZTtkGAEFHl9fQ29udHJvbHNSZXF1aXJlUG9zdEJhY2tLZXlfXxYEBTJjdGwwMCRNYWluQ29udGVudCRTdWJqZWN0U3lsbGFidXMkaXNBY3RpdmVMZWFybmluZwUuY3RsMDAkTWFpbkNvbnRlbnQkU3ViamVjdFN5bGxhYnVzJGlzQWlkZWRCeUlDVAU8Y3RsMDAkTWFpbkNvbnRlbnQkU3ViamVjdFN5bGxhYnVzJGlzQXBwbGljYWJsZUZvclJlbW90ZUNsYXNzBUdjdGwwMCRNYWluQ29udGVudCRTdWJqZWN0U3lsbGFidXMkaXNJbnN0cnVjdG9yUHJvZmVzc2lvbmFsbHlFeHBlcmllbmNlZGyWSltXCC/muB8mQaddkULXi5uoqE81JShbcBvtq6PX" />
+
+
+<script src="../Scripts/WebForms/MsAjax/MicrosoftAjax.js" type="text/javascript"></script>
+<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="DBEB7810" />
+<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="/wEdABZm946z+t+O3H0HMF4s4O2FPfPyKy9vLYye61xliqDkAEey98MkqIFAJez4o77cGlErJvJ01xmh6FFbX4zNKwmY9tqCeFUNuGWA0zmE2VKz+b7QeatjUXGryp6DsAVPoDgOuElRJz8j0nGGJKUrlNMVti+Cb3uh+tCnXG6hJ4KJmGABiviFpheNCd7eqN8yWEI9w7I1hw3P3CgNihVJKl74aKQep5W85bu5yVmr2gY7ns0kN19gj+b59IYwQSW0y789whmfQrvB53MbtTM89d5t1e4KVaYs82Xq4+ZSvBlvvLy6xVPVrUTPUdp8ZgFiWVoRxV6eUlzvs9uKlu8BwLEHppLt1rYhFkdRWBqJ/Jp5ONcjthxxNWILmD5Ay71/6bDGUC9RElqSP13BRixSJx9X3m9E+CFp4iWRLdFyNYiVbgq8tdkl+836kie0vw0YkICG2LFCxDTM8OE1N7lhbLp0MgE9ihMZ5CpZnuQA+m0uIXn1MVDJLc1KSYHvwTRJV6Q=" />
+        
+    <div style="width:100%;float:left;">
+        
+
+<script type="text/javascript">
+    $(function () {
+        $('.missionOpenBtn').click(function (e) {
+            var parent = $(this).parent('div');
+            var info = parent.data('info');
+            var item_name = parent.data('item_name');
+            var key = parent.data('key');
+            var str = info + ' ' + item_name;
+            $('#' + key + '_open').addClass('hide');
+            $('#' + key + '_close').removeClass('hide');
+            $('#' + key + "_display").text(str);
+
+        });
+        $('.missionCloseBtn').click(function (e) {
+            var parent = $(this).parent('div');
+            var info = parent.data('info');
+            var key = parent.data('key');
+            $('#' + key + '_open').removeClass('hide');
+            $('#' + key + '_close').addClass('hide');
+            $('#' + key + "_display").text(info);
+
+        });
+    })
+</script>
+
+<div id="MainContent_SubjectSyllabus_UpdatePanelSyllabus">
+	
+
+<div>
+    <div>
+        <span id="MainContent_SubjectSyllabus_LabelInfo" class="text-danger"><font size="5"></font></span>
+    </div>
+
+    <h3 class="bg-info text-center">科目基礎情報</h3>
+    <table class="table table-bordered no-padding" style="background-color:white;">
+        <tr>
+            <th>学校</th>
+            <td >富山高等専門学校</td>
+            <th >開講年度</th>
+            <td >令和08年度 (2026年度)</td>
+        </tr>
+        <tr>
+            <th>授業科目</th>
+            <td colspan="3">言語と文化</td>
+        </tr>
+        <tr>
+            <th>科目番号</th>
+            <td>0001</td>
+            <th>科目区分</th>
+            <td>一般 / 選択</td>
+        </tr>
+        <tr>
+            <th>授業形態</th>
+            <td>授業</td>
+            <th>単位の種別と単位数</th>
+            <td>学修単位: 2</td>
+        </tr>
+        <tr>
+            <th>開設学科</th>
+            <td>エコデザイン工学専攻</td>
+            <th>対象学年</th>
+            <td>専1</td>
+        </tr>
+        <tr>
+            <th>開設期</th>
+            <td>後期</td>
+            <th>週時間数</th>
+            <td>2</td>
+        </tr>
+        <tr>
+            <th>教科書/教材</th>
+            <td colspan="3">
+                授業担当者作成の教材・資料
+            </td>
+        </tr>
+        <tr>
+            <th>担当教員</th>
+            <td colspan="3">
+                <span id="Teachers">足立 繭子</span>
+            </td>
+        </tr>
+    </table>
+
+    <div id="MainContent_SubjectSyllabus_syllabusContent">
+
+    <h3 class="bg-info text-center">到達目標</h3>
+    <div style="background-color:white;">
+        １．現代評論の読解を通じて、言語の機能や性質について理解し、説明できる。<br />２．さまざまなテキストの読解を通じて、世の中には多元的な文化や価値観があることを認識し、同時に、自己の拠って立つ文化や価値観の何たるかを、特に言語に着目することによって深く認識し直すことができるようになる。<br />３．近代以降、現代に至る日本人が喪失しつつある、言語との密接な関係性について、自分なりの問題意識や考えを持てるようにする。<br />４．日本の古代のことばの分析を通じて、伝統と革新から成る文学表現の歴史を認識する。
+    </div>
+
+    <h3 class="bg-info text-center">ルーブリック</h3>
+
+    
+
+    <div style="overflow:auto">
+    <table id="MainContent_SubjectSyllabus_hyouka" class="table table-bordered no-padding" style="style:background-color:white;">
+		<tr class="bg-success">
+			<td></td><th>理想的な到達レベルの目安</th><th>標準的な到達レベルの目安</th><th>未到達レベルの目安</th>
+		</tr><tr id="rubricItemRow_1">
+			<th>テキストの読解</th><td>教材の文章中の学術用語や語彙を用いて、日本の古代のことばの特徴について、文章で自分の考えを説明できる。</td><td>資料の学術用語・古文の語意や文法を理解した上で読解ができ、テキストの内容を説明できる。</td><td>資料や古文のテキストに出現する語意や文法について、説明できない。</td>
+		</tr><tr id="rubricItemRow_2">
+			<th>古典の文学史的な知識や古代の時代習俗についての理解</th><td>テキストに関わる文学史的な知識や時代習俗に基づき、古代のことばを取り巻く状況と、現代との違いについて、文章で自分の考えを説明できる。</td><td>それぞれのテキストの文学史的な知識や、背景となる時代習俗について、説明できる。</td><td>テキストに関わる文学史的な知識や時代習俗について、説明できない。</td>
+		</tr>
+	</table>
+    </div>
+
+    <h3 class="bg-info text-center">学科の到達目標項目との関係</h3>
+    <div style="background-color:white;">
+        
+                
+                    <div style="margin-bottom:1rem;" data-key="learning_0" data-info="学習・教育到達度目標 B-2" data-item_name="自分とは異なった文化圏から来ている人々と交流し，他者・他国の立場にたって物事を考えることができる。">
+                        <span id="learning_0_display">学習・教育到達度目標 B-2</span>
+                        <span id="learning_0_open" class="btn btn-sm missionOpenBtn" style="background-color:purple;color:white;">説明</span>
+                        <span id="learning_0_close" class="btn btn-sm btn-danger missionCloseBtn hide">閉じる</span>
+                    </div>
+                
+                
+                    <div style="margin-bottom:1rem;" data-key="learning_1" data-info="学習・教育到達度目標 C-1" data-item_name="幸福・福祉や豊かさなどの多元的な概念を認識し，自己を確立することができる。">
+                        <span id="learning_1_display">学習・教育到達度目標 C-1</span>
+                        <span id="learning_1_open" class="btn btn-sm missionOpenBtn" style="background-color:purple;color:white;">説明</span>
+                        <span id="learning_1_close" class="btn btn-sm btn-danger missionCloseBtn hide">閉じる</span>
+                    </div>
+                
+                
+                    <div style="margin-bottom:1rem;" data-key="jabee_2" data-info="JABEE 1(2)(a)" data-item_name="地球的視点から多面的に物事を考える能力とその素養">
+                        <span id="jabee_2_display">JABEE 1(2)(a)</span>
+                        <span id="jabee_2_open" class="btn btn-sm missionOpenBtn" style="background-color:purple;color:white;">説明</span>
+                        <span id="jabee_2_close" class="btn btn-sm btn-danger missionCloseBtn hide">閉じる</span>
+                    </div>
+                
+
+    </div>
+
+    <h3 class="bg-info text-center">教育方法等</h3>
+    <div style="background-color:white;">
+      <b style="font-size: 15px">概要:</b><br />
+      <div>
+          現代語の評論の読解を通じて、「言語とは何か」について理解した後、日本の古典文学の具体的なテキストをいくつか読解し、掛詞などの古代語に特徴的なことばの分析を通して、人間とことばとの関わりの深さについて、理解を深める。そして、こうした人間とことばの関わりの深さが、現代においては失われつつあることについて、自分なりの問題意識を持って考える。
+      </div>
+      <b style="font-size:15px">授業の進め方・方法:</b><br />
+      <div>
+          担当者による講義、演習<br />理解度を確認する確認テストを授業時に適宜実施することがある。<br />事前に授業内容を予習することや、事後に復習としての課題に取り組むことが求められる。
+      </div>
+      <b style="font-size:15px">注意点:</b><br />
+      <div>
+          テキストのいくつかは古文だが、現代の理系学生の読みやすさを考えて、現代語訳をはじめ、さまざまな形での参考・補助資料を提示するつもりである。恐れず、諦めず、古代のことばと、じっくり付き合って、具体的な事物と人間の心とが緊密に関わり合っている古代のことばが、慌ただしく消費され、すっかり人々の信頼を失いつつある現代のことばとは違っていることを実感してほしい。そこから、私たちが今後どのようにことばと付き合ってゆけばよいのかが見えてくるはずである。学修単位のため、60時間相当の授業外学習が必要である。（授業外学習・事前：授業内容を予習する。授業外学習・事後：週ごとの到達目標に記された授業内容に関する課題に取り組む。課題のいくつかについては、レポートとして評価する。）なお、学生の理解度により、適宜授業計画は変更されることがある。また、成績評価はレポート課題を主とする。
+      </div>
+    </div>
+
+        
+    <h3 class="bg-info text-center">授業の属性・履修上の区分</h3>
+    <div style="background-color:white;">
+        <table class="table">
+            <tbody>
+                <tr>
+                    <td style="border: 0px none;">
+                        <div class="">
+                            <input onclick="return false;" id="MainContent_SubjectSyllabus_isActiveLearning" type="checkbox" name="ctl00$MainContent$SubjectSyllabus$isActiveLearning" />
+                            アクティブラーニング
+                        </div>
+                    </td>
+                    <td style="border: 0px none;">
+                        <div class="">
+                            <input onclick="return false;" id="MainContent_SubjectSyllabus_isAidedByICT" type="checkbox" name="ctl00$MainContent$SubjectSyllabus$isAidedByICT" />
+                            ICT 利用
+                        </div>
+                    </td>
+                    <td style="border: 0px none;">
+                        <div class="">
+                            <input onclick="return false;" id="MainContent_SubjectSyllabus_isApplicableForRemoteClass" type="checkbox" name="ctl00$MainContent$SubjectSyllabus$isApplicableForRemoteClass" checked="checked" />
+                            遠隔授業対応
+                        </div>
+                    </td>
+                    <td style="border: 0px none;">
+                        <div class="">
+                            <input onclick="return false;" id="MainContent_SubjectSyllabus_isInstructorProfessionallyExperienced" type="checkbox" name="ctl00$MainContent$SubjectSyllabus$isInstructorProfessionallyExperienced" />
+                            実務経験のある教員による授業
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="4" style="border: 0px none;">
+                        <div class="">
+                            
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <h3 class="bg-info text-center">授業計画</h3>
+    <table class="table table-bordered no-padding" style="background-color:white;" id="lessonsTable">
+        <tr class="bg-success">
+            <th></th>
+            <th></th>
+            <th>週</th>
+            <th>授業内容</th>
+            <th>週ごとの到達目標</th>
+        </tr>
+        
+        
+            <tr>
+                <th rowspan="19" class="bg-danger">後期</th>
+            </tr>
+            
+                <tr>
+                    <th rowspan="9" class="bg-" style="width:60px;">3rdQ</th>
+                </tr>
+                <tr>
+                    <th class="week_number">1週</th>
+                    <td>ガイダンス<br />／「言語とは何か」①鈴木孝夫「ものとことば」</td>
+                    <td>授業の目的、進め方、評価方法などについて、理解し説明できる。／現代の評論の読解を通じて、「もの」と「ことば」の関係・「ことば」と世界認識の関係について理解し、言語の機能や性質について説明できる。<br />授業外学習・事後：多和田葉子「『ふと』と『思わず』」の文章の読解。<input type="hidden" name="ctl00$MainContent$SubjectSyllabus$hiddenLessonTarget17" id="MainContent_SubjectSyllabus_hiddenLessonTarget17" value=",031010108,031010111,031010112,031010113,031010114" />
+                    </td>
+                </tr>
+                <tr>
+                    <th class="week_number">2週</th>
+                    <td>「言語とは何か」②内田樹「他者の言葉」</td>
+                    <td>他者の言語・他の言語を学ぶ意義について、説明できる。<br />授業外学習・事後：多和田葉子の「国境を越えることば」の読解。<input type="hidden" name="ctl00$MainContent$SubjectSyllabus$hiddenLessonTarget18" id="MainContent_SubjectSyllabus_hiddenLessonTarget18" value=",031010108,031010111,031010112,031010113,031010114,033040102,033050101" />
+                    </td>
+                </tr>
+                <tr>
+                    <th class="week_number">3週</th>
+                    <td>「言語とは何か」③内田樹「ことばとは何か」<br /></td>
+                    <td>言語の性質・機能について理解し、説明できる。<br />授業外学習・事後：永井均の「マンガの哲学」の読解。<input type="hidden" name="ctl00$MainContent$SubjectSyllabus$hiddenLessonTarget19" id="MainContent_SubjectSyllabus_hiddenLessonTarget19" value=",031010108,031010111,031010112,031010113,031010114,033040102,033050101" />
+                    </td>
+                </tr>
+                <tr>
+                    <th class="week_number">4週</th>
+                    <td>「言語とは何か」④まとめ</td>
+                    <td>言語とはどういうものか、整理してまとめることができる。<br />授業外学習・事後：レポート課題。<input type="hidden" name="ctl00$MainContent$SubjectSyllabus$hiddenLessonTarget20" id="MainContent_SubjectSyllabus_hiddenLessonTarget20" value=",031010108,031010111,031010112,031010113,031010114,033040102,033060101,031010312,031010308,031010309,031010310,031010311,031010305,031010306,031010307,031010109" />
+                    </td>
+                </tr>
+                <tr>
+                    <th class="week_number">5週</th>
+                    <td>藤原道綱母『蜻蛉日記』中巻の天禄２(971)年２月および６月の条①</td>
+                    <td>『蜻蛉日記』の文学史的な知識について、説明できる。当該の場面の前後の夫妻の状況について、当時の「通ひ婚」の習俗も併せて、説明できる。当該場面の古語の意味を理解し、場面内容を説明できる。<br />授業外学習・事後：筆者の歌「さむしろの～」の解釈（現代語訳）を調べる。<input type="hidden" name="ctl00$MainContent$SubjectSyllabus$hiddenLessonTarget21" id="MainContent_SubjectSyllabus_hiddenLessonTarget21" value=",031010110,031010112,031010113,031010114,031010111,031010306,031010307,033040102" />
+                    </td>
+                </tr>
+                <tr>
+                    <th class="week_number">6週</th>
+                    <td>藤原道綱母『蜻蛉日記』中巻の天禄２(971)年２月および６月の条②</td>
+                    <td>なぜ筆者の「さむしろの」歌の語の解釈が問題になるのか、説明できる。「さむしろ」の「筵」とはどういうものか、さまざまな和歌の用例から理解し、説明できる。<br />授業外学習・事後：「筵」の和歌の用例に頻出する動詞を調べる。<input type="hidden" name="ctl00$MainContent$SubjectSyllabus$hiddenLessonTarget22" id="MainContent_SubjectSyllabus_hiddenLessonTarget22" value=",033040102,031010310,031010110,031010307,031010308,031010309" />
+                    </td>
+                </tr>
+                <tr>
+                    <th class="week_number">7週</th>
+                    <td>藤原道綱母『蜻蛉日記』中巻の天禄２(971)年２月および６月の条③</td>
+                    <td>「筵」の属性について理解した上で、それを「敷く」行為や「返す」行為がどういう意味を持つのか、説明できる。活字本の底本の表記を確認した上で、通説とは異なる「おかむ」の解釈の可能性について、説明できる。<br />授業外学習・事後：「をく」という動詞の意味を調べておく。<input type="hidden" name="ctl00$MainContent$SubjectSyllabus$hiddenLessonTarget23" id="MainContent_SubjectSyllabus_hiddenLessonTarget23" value=",031010110,031010113,031010114,031010112,031010306,031010307,031010308,031010310" />
+                    </td>
+                </tr>
+                <tr>
+                    <th class="week_number">8週</th>
+                    <td>藤原道綱母『蜻蛉日記』中巻の天禄２(971)年２月および６月の条④</td>
+                    <td>筆者の「さむしろの」の歌が、どのような意味をもって詠まれていたのかを理解し、説明できる。<br />授業外学習・事後：レポート課題。<input type="hidden" name="ctl00$MainContent$SubjectSyllabus$hiddenLessonTarget24" id="MainContent_SubjectSyllabus_hiddenLessonTarget24" value=",031010110,031010305,031010306,031010307,031010308,031010309,031010310,031010311,031010312" />
+                    </td>
+                </tr>
+            
+                <tr>
+                    <th rowspan="9" class="bg-" style="width:60px;">4thQ</th>
+                </tr>
+                <tr>
+                    <th class="week_number">9週</th>
+                    <td>『六条斎院物語歌合』所収の『あやめうらやむ中納言』①</td>
+                    <td>天喜三(1055)年五月三日に開催された『六条斎院物語歌合』の文学史的な意義について理解し、説明できる。この『歌合』に残された和歌と、このときに新作された物語作品の関係について理解し、説明できる。<br />授業外学習・事後：五月五日の節句とあやめ草の関係について調べておく。<input type="hidden" name="ctl00$MainContent$SubjectSyllabus$hiddenLessonTarget25" id="MainContent_SubjectSyllabus_hiddenLessonTarget25" value=",031010110,031010111,031010112,031010113,031010114,033040102" />
+                    </td>
+                </tr>
+                <tr>
+                    <th class="week_number">10週</th>
+                    <td>『六条斎院物語歌合』所収の『あやめうらやむ中納言』②</td>
+                    <td>「あやめ草」をめぐる当時の習俗について理解し、説明できる。散佚した物語『あやめうらやむ中納言』の復元する手掛かりとなる、「あやめぐさなべてのつまとみるよりはよどのにのこるねをたづねばや」の和歌の現代語訳ができる。<br />授業外学習・事後：「あやめ」と「うらやむ」の語句を有する和歌の用例を読んでおく。<input type="hidden" name="ctl00$MainContent$SubjectSyllabus$hiddenLessonTarget26" id="MainContent_SubjectSyllabus_hiddenLessonTarget26" value=",033040102,031010110,031010113,031010114,031010111,031010112,031010306,031010307" />
+                    </td>
+                </tr>
+                <tr>
+                    <th class="week_number">11週</th>
+                    <td>『六条斎院物語歌合』所収の『あやめうらやむ中納言』③</td>
+                    <td>散佚した物語の題名である、「あやめ（草）」を「うらやむ」ということはどういうことなのか・「あやめ」の属性の何を「うらやむ」のかについて、「あやめ」「うらやむ」の語句を有する他の和歌の用例から推測し、説明できる。<br />授業外学習・事後：題名の「うらやむ」と和歌の「～ばや」が、主人公とおぼしき「中納言」の心情を表現するものと考えると、「羨望」と「願望」という「中納言」の「望み」を表していることになるが、この二つの「望み」はどのように関係しているのか、考えておく。<input type="hidden" name="ctl00$MainContent$SubjectSyllabus$hiddenLessonTarget27" id="MainContent_SubjectSyllabus_hiddenLessonTarget27" value=",031010110,031010113,031010114,031010307,031010308,031010309,031010310,031010311" />
+                    </td>
+                </tr>
+                <tr>
+                    <th class="week_number">12週</th>
+                    <td>『六条斎院物語歌合』所収の『あやめうらやむ中納言』④</td>
+                    <td>題名の「うらやむ」と和歌の「～ばや」から、主人公の「中納言」の心情を合理的に推測し、説明できる。「よどのにのこるね」と比較される、「なべてのつま」とはどういうことか、他の和歌の用例から考えて、説明できる。<br />授業外学習・事後：草の「根」を「刈る」ことが、「掛詞」として含意するもうひとつの意味とは何か、考えてくる。<input type="hidden" name="ctl00$MainContent$SubjectSyllabus$hiddenLessonTarget28" id="MainContent_SubjectSyllabus_hiddenLessonTarget28" value=",031010110,031010113,031010114,031010112,031010306,031010307,031010308,031010309,031010310,033040102" />
+                    </td>
+                </tr>
+                <tr>
+                    <th class="week_number">13週</th>
+                    <td>『六条斎院物語歌合』所収の『あやめうらやむ中納言』⑤</td>
+                    <td>草の「根」を「刈る」ことと「仮り」との関係について、他の用例から考えて、合理的な説明ができる。「なべてのつま」がなぜ否定的な意味を帯びるのか、説明できる。<br />授業外学習・事後：「よどのにのこるね」の部分が、「掛詞」として含意するもうひとつの意味とは何か、考えてくる。<input type="hidden" name="ctl00$MainContent$SubjectSyllabus$hiddenLessonTarget29" id="MainContent_SubjectSyllabus_hiddenLessonTarget29" value=",031010110,031010113,031010112,031010114,033040102,031010306,031010307,031010308,031010309,031010310" />
+                    </td>
+                </tr>
+                <tr>
+                    <th class="week_number">14週</th>
+                    <td>『六条斎院物語歌合』所収の『あやめうらやむ中納言』⑥</td>
+                    <td>「よどのにのこるね」とはどういうことなのか、他の和歌の用例から考えて、説明できる。<br />授業外学習・事後：レポート課題。<input type="hidden" name="ctl00$MainContent$SubjectSyllabus$hiddenLessonTarget30" id="MainContent_SubjectSyllabus_hiddenLessonTarget30" value=",031010312,031010311,031010310,031010110" />
+                    </td>
+                </tr>
+                <tr>
+                    <th class="week_number">15週</th>
+                    <td>まとめ／レポート課題提出</td>
+                    <td>言語の機能や性質、古代のことばと現代のことばのありようの違いなどについて、説明できる。<input type="hidden" name="ctl00$MainContent$SubjectSyllabus$hiddenLessonTarget31" id="MainContent_SubjectSyllabus_hiddenLessonTarget31" value=",033040102,031010312,031010311,031010310,031010309,031010308,031010307,031010306,031010305" />
+                    </td>
+                </tr>
+                <tr>
+                    <th class="week_number">16週</th>
+                    <td>レポート返却と講評</td>
+                    <td>返却されたレポートとその講評から、現代のことばから失われつつあるものをどのようにしたら回復できるのかという問題について、自分なりの考えを持つことができる。<br /><input type="hidden" name="ctl00$MainContent$SubjectSyllabus$hiddenLessonTarget32" id="MainContent_SubjectSyllabus_hiddenLessonTarget32" value=",031010311,031010312,031010310,033040102,033060101" />
+                    </td>
+                </tr>
+            
+    </table>
+
+        
+
+        <h3 class="bg-info text-center">モデルコアカリキュラムの学習内容と到達目標</h3>
+
+        <table id="MainContent_SubjectSyllabus_mccTable" class="table table-bordered no-padding" style="background-color:white;">
+		<tr class="bg-success">
+			<th colspan="2">分類</th><th>分野</th><th>学習内容</th><th>学習内容の到達目標</th><th>到達レベル</th><th>授業週</th>
+		</tr><tr>
+			<td rowspan="15">基礎的能力</td><td rowspan="15">人文・社会科学</td><td rowspan="15">国語</td><td rowspan="15">国語</td><td>論理的な文章(論説や評論)の構成や展開を的確にとらえ、要約できる。</td><td>4</td><td>後1,後2,後3,後4</td>
+		</tr><tr>
+			<td>論理的な文章(論説や評論)に表された考えに対して、その論拠の妥当性の判断を踏まえて自分の意見を述べることができる。</td><td>4</td><td>後4</td>
+		</tr><tr>
+			<td>文学的な文章(小説や随筆)に描かれた人物やものの見方を表現に即して読み取り、自分の意見を述べることができる。</td><td>4</td><td>後5,後6,後7,後8,後9,後10,後11,後12,後13,後14</td>
+		</tr><tr>
+			<td>常用漢字の音訓を正しく使える。主な常用漢字が書ける。</td><td>4</td><td>後1,後2,後3,後4,後5,後9,後10</td>
+		</tr><tr>
+			<td>類義語・対義語を思考や表現に活用できる。</td><td>4</td><td>後1,後2,後3,後4,後5,後7,後9,後10,後12,後13</td>
+		</tr><tr>
+			<td>社会生活で使われている故事成語・慣用句の意味や内容を説明できる。</td><td>4</td><td>後1,後2,後3,後4,後5,後7,後9,後10,後11,後12,後13</td>
+		</tr><tr>
+			<td>専門の分野に関する用語を思考や表現に活用できる。</td><td>4</td><td>後1,後2,後3,後4,後5,後7,後9,後10,後11,後12,後13</td>
+		</tr><tr>
+			<td>実用的な文章(手紙・メール)を、相手や目的に応じた体裁や語句を用いて作成できる。</td><td>4</td><td>後4,後8,後15</td>
+		</tr><tr>
+			<td>報告・論文の目的に応じて、印刷物、インターネットから適切な情報を収集できる。</td><td>4</td><td>後4,後5,後7,後8,後10,後12,後13,後15</td>
+		</tr><tr>
+			<td>収集した情報を分析し、目的に応じて整理できる。</td><td>4</td><td>後4,後5,後6,後7,後8,後10,後11,後12,後13,後15</td>
+		</tr><tr>
+			<td>報告・論文を、整理した情報を基にして、主張が効果的に伝わるように論理の構成や展開を工夫し、作成することができる。</td><td>4</td><td>後4,後6,後7,後8,後11,後12,後13,後15</td>
+		</tr><tr>
+			<td>作成した報告・論文の内容および自分の思いや考えを、的確に口頭発表することができる。</td><td>4</td><td>後4,後6,後8,後11,後12,後13,後15</td>
+		</tr><tr>
+			<td>課題に応じ、根拠に基づいて議論できる。</td><td>4</td><td>後4,後6,後7,後8,後11,後12,後13,後14,後15,後16</td>
+		</tr><tr>
+			<td>相手の立場や考えを尊重しつつ、議論を通して集団としての思いや考えをまとめることができる。</td><td>4</td><td>後4,後8,後11,後14,後15,後16</td>
+		</tr><tr>
+			<td>新たな発想や他者の視点の理解に努め、自分の思いや考えを整理するための手法を実践できる。</td><td>4</td><td>後4,後8,後14,後15,後16</td>
+		</tr>
+	</table>
+
+        
+    
+    <h3 class="bg-info text-center">評価割合</h3>
+
+    <div style="overflow:auto">
+       <table id="MainContent_SubjectSyllabus_wariaiTable" class="table table-bordered no-padding" style="style:background-color:white;">
+		<tr class="bg-success">
+			<td></td><th>確認テスト</th><th>レポート</th><th>合計</th>
+		</tr><tr>
+			<th>総合評価割合</th><td><b>30</b></td><td><b>70</b></td><td><b>100</b></td>
+		</tr><tr>
+			<th>基礎的能力</th><td>30</td><td>70</td><td><b>100</b></td>
+		</tr><tr>
+			<th>専門的能力</th><td>0</td><td>0</td><td><b>0</b></td>
+		</tr><tr>
+			<th>分野横断的能力</th><td>0</td><td>0</td><td><b>0</b></td>
+		</tr>
+	</table>
+    </div>
+
+    </div>
+
+  </div>
+
+
+</div>
+
+    </div>
+    
+
+<script type="text/javascript">
+//<![CDATA[
+if(typeof initSyllabusScript == 'function'){ initSyllabusScript();}//]]>
+</script>
+</form>
+
+        </div>
+    </div>
+
+    <div id="footer">
+        <br />
+        <br />
+        <div class="container">
+            <p class="text-muted credit">
+                ©2014 - MCC Web Syllabus.
+            </p>
+        </div>
+    </div>
+
+    <script src="/Scripts/jquery-3.7.1.min.js"></script>
+    <script src="/Scripts/bootstrap.min.js"></script>
+    <script src="/Scripts/mcc.js?v=20190215"></script>
+    <script src="/Scripts/Grid.js"></script>
+    <script>
+      $.ajaxSetup({
+        cache: false
+      });
+    </script>
+    
+    <script>
+      $(document).ready(function () {
+          initSyllabusScript();
+      });
+    </script>
+
+
+</body>
+</html>
